@@ -4,3 +4,4 @@ src/bibliography.json.bak
 node_modules
 package-lock.json
 package.json
+src/bibliography-editor.html
