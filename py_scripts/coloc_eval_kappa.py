@@ -164,6 +164,6 @@ def main(fichier):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage : python comparer_annotations.py fichier.xlsx")
+        print("Usage : python coloc_eval_kappa.py fichier.xlsx")
         sys.exit(1)
     main(sys.argv[1])

@@ -1,0 +1,829 @@
+/* pages/summary.css
+ * Sommaire commenté de la thèse (app-summary.html).
+ * La couleur de chaque partie (--part-accent) vient de components/part-accents.css.
+ */
+
+:root {
+    --sm-primary: var(--primary);
+    --sm-link: var(--on-tertiary-fixed-variant);
+    /* même couleur que les renvois du glossaire */
+    --sm-text: var(--on-surface);
+    --sm-muted: var(--on-surface-variant);
+    --sm-faint: var(--outline);
+    --sm-rule: var(--surface-container-highest);
+    --sm-surface: var(--surface);
+    --sm-raised: var(--surface-container-low);
+}
+
+/* ============ EN-TÊTE ============ */
+.summary-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.summary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--sm-rule);
+    border-radius: 6px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.88rem;
+    color: var(--sm-text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.summary-link:hover {
+    border-color: var(--sm-primary);
+    color: var(--sm-primary);
+}
+
+.summary-link .material-symbols-outlined {
+    font-size: 1.15rem;
+    color: var(--sm-primary);
+}
+
+/* ============ CONTRÔLES ============ */
+.summary-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.summary-search {
+    flex: 1 1 300px;
+    background-color: var(--sm-raised);
+    border: 1px solid var(--sm-rule);
+    border-radius: 8px;
+    color: var(--sm-text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    transition: border-color 0.15s ease;
+}
+
+.summary-search:focus {
+    outline: none;
+    border-color: var(--sm-primary);
+}
+
+.summary-count {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: var(--sm-muted);
+    white-space: nowrap;
+}
+
+/* Tout déplier / Tout replier : en tête de la colonne du plan, ils la suivent au défilement.
+   Collés en haut de la colonne même quand le plan est long et défile dans son cadre. */
+.outline-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    gap: 0.5rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--sm-rule);
+    background-color: var(--sm-surface);
+}
+
+.ctrl-btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--sm-rule);
+    border-radius: 6px;
+    padding: 0.4rem 0.5rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--sm-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ctrl-btn .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+.ctrl-btn:hover {
+    color: var(--sm-primary);
+    border-color: var(--sm-primary);
+}
+
+.ctrl-btn:focus-visible {
+    outline: 2px solid var(--sm-primary);
+    outline-offset: 2px;
+}
+
+/* ============ MISE EN PAGE ============ */
+.summary-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+}
+
+@media (min-width: 1100px) {
+    .summary-layout {
+        grid-template-columns: minmax(0, 52rem) 15rem;
+        justify-content: space-between;
+    }
+}
+
+/* ============ PARTIES ============ */
+/* L'en-tête de partie part du bord gauche de la colonne, comme la carte de l'introduction :
+   le numéro romain est calé à gauche, le titre et le résumé le suivent.
+   --part-col : largeur de la colonne du numéro romain (assez pour « III » ; à élargir au-delà
+   de trois parties), fixe pour que les titres de toutes les parties commencent au même endroit.
+   --part-indent : retrait des cartes de chapitre sous le titre de leur partie (0 pour l'annuler).
+   Seuls les chapitres sont en retrait. */
+.summary-layout {
+    --part-indent: 1.75rem;
+    --part-col: 2.6rem;
+}
+
+.part-chapters {
+    margin-left: var(--part-indent);
+}
+
+.part {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 7rem;
+}
+
+.part-head {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--sm-rule);
+}
+
+.part-title {
+    display: grid;
+    grid-template-columns: var(--part-col) minmax(0, 1fr);
+    column-gap: 1.1rem;
+    align-items: baseline;
+    font-family: 'Newsreader', serif;
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    line-height: 1.2;
+    color: var(--sm-text);
+    margin: 0 0 0.45rem;
+}
+
+.part-num {
+    text-align: left;
+    font-weight: 500;
+    color: var(--part-accent, var(--sm-primary));
+}
+
+.part-title-text {
+    font-style: italic;
+}
+
+.part-summary {
+    margin-left: calc(var(--part-col) + 1.1rem);
+    font-family: 'Newsreader', serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--sm-muted);
+    max-width: 44rem;
+}
+
+.part-summary p+p {
+    margin-top: 0.5rem;
+}
+
+/* ============ NŒUDS : base commune ============ */
+.node {
+    position: relative;
+    scroll-margin-top: 7rem;
+}
+
+.node.is-hidden-by-filter {
+    display: none;
+}
+
+.node-head {
+    position: relative;
+}
+
+.node-heading {
+    margin: 0;
+    font: inherit;
+}
+
+.node-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--num-w) minmax(0, 1fr) auto;
+    column-gap: 0.9rem;
+    align-items: baseline;
+    background: none;
+    border: none;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+}
+
+.node-toggle:disabled {
+    cursor: default;
+}
+
+.node-toggle:focus-visible {
+    outline: 2px solid var(--sm-primary);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.node-number {
+    color: var(--part-accent, var(--sm-primary));
+    white-space: nowrap;
+}
+
+.node-title {
+    font-family: 'Newsreader', serif;
+    color: var(--sm-text);
+    transition: color 0.15s ease;
+}
+
+.node-toggle:not(:disabled):hover .node-title {
+    color: var(--part-accent, var(--sm-primary));
+}
+
+.node-summary {
+    margin: 0.3rem 2.75rem 0 calc(var(--num-w) + 0.9rem);
+    font-family: 'Manrope', sans-serif;
+    color: var(--sm-muted);
+    line-height: 1.55;
+}
+
+.node-summary.is-clickable {
+    cursor: pointer;
+}
+
+.node-chevron {
+    align-self: center;
+    color: var(--sm-faint);
+    transition: transform 0.2s ease, color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.node.is-open>.node-head .node-chevron {
+    transform: rotate(90deg);
+    color: var(--sm-primary);
+}
+
+/* icône de lien profond : à gauche du chevron, visible au survol */
+.node-anchor {
+    position: absolute;
+    opacity: 0;
+    color: var(--sm-faint);
+    text-decoration: none;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.node-anchor .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+.node-head:hover .node-anchor,
+.node-anchor:focus-visible {
+    opacity: 1;
+}
+
+.node-anchor:hover,
+.node-anchor.is-copied {
+    color: var(--sm-primary);
+}
+
+.node-body {
+    animation: body-in 0.22s ease;
+}
+
+@keyframes body-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.node-details {
+    font-family: 'Newsreader', serif;
+    line-height: 1.7;
+    color: var(--sm-text);
+    max-width: 62ch;
+}
+
+.node-details p+p {
+    margin-top: 0.6rem;
+}
+
+/* ============ CHAPITRES : cartes ============ */
+.node--chapter {
+    --num-w: 3rem;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--surface-container-high);
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* au survol, la carte prend un léger reflet de la couleur de sa partie (--part-accent) */
+.node--chapter:hover {
+    border-color: color-mix(in srgb, var(--part-accent, var(--sm-primary)) 35%, var(--surface-container-high));
+    background-color: color-mix(in srgb, var(--part-accent, var(--sm-primary)) 3%, var(--surface-container-lowest));
+    box-shadow: 0 12px 30px -22px color-mix(in srgb, var(--part-accent, var(--sm-primary)) 70%, transparent);
+}
+
+.node--chapter.is-open {
+    border-color: color-mix(in srgb, var(--part-accent, var(--sm-primary)) 30%, var(--surface-container-high));
+    box-shadow: 0 12px 32px -20px color-mix(in srgb, var(--part-accent, var(--sm-primary)) 55%, transparent);
+}
+
+.node--chapter>.node-head {
+    padding: 1.2rem 1.25rem;
+}
+
+.node--chapter>.node-head .node-number {
+    font-family: 'Newsreader', serif;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 500;
+    text-align: right;
+}
+
+.node--chapter>.node-head .node-title {
+    font-size: 1.45rem;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.node--chapter>.node-head .node-summary {
+    font-size: 0.92rem;
+}
+
+/* chevron du chapitre : pastille ronde, pleine quand le chapitre est ouvert */
+.node--chapter>.node-head .node-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--sm-rule);
+    border-radius: 999px;
+    font-size: 1.25rem;
+}
+
+.node--chapter.is-open>.node-head .node-chevron {
+    background-color: var(--part-accent, var(--sm-primary));
+    border-color: var(--part-accent, var(--sm-primary));
+    color: var(--on-primary);
+}
+
+.node--chapter>.node-head .node-anchor {
+    right: 3.9rem;
+    top: 1.65rem;
+}
+
+.node--chapter>.node-body {
+    margin: 0 1.25rem;
+    padding: 1.25rem 0 1.4rem calc(var(--num-w) + 0.9rem);
+    border-top: 1px solid var(--surface-container);
+}
+
+.node--chapter>.node-body>.node-details {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.chapter-refs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--sm-rule);
+    border-radius: 999px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.8rem;
+    color: var(--sm-primary);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.chapter-refs:hover {
+    border-color: var(--sm-primary);
+    background-color: color-mix(in srgb, var(--primary-container) 4%, transparent);
+}
+
+.chapter-refs .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+/* ============ SECTIONS : lignes dans la carte ============ */
+.node--section {
+    --num-w: 2.4rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--surface-container);
+}
+
+.node--chapter>.node-body>.node-children>.node--section:first-child {
+    border-top: none;
+    padding-top: 0.25rem;
+}
+
+.node--section>.node-head .node-number {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+}
+
+.node--section>.node-head .node-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.node--section>.node-head .node-summary {
+    font-size: 0.86rem;
+}
+
+.node--section>.node-head .node-chevron {
+    font-size: 1.2rem;
+}
+
+.node--section>.node-head .node-anchor {
+    right: 1.8rem;
+    top: 0.2rem;
+}
+
+.node--section>.node-body {
+    padding: 0.7rem 0 0.15rem calc(var(--num-w) + 0.9rem);
+}
+
+.node--section>.node-body>.node-details {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* ============ SOUS-SECTIONS : panneau teinté ============ */
+.node--section>.node-body>.node-children {
+    background-color: var(--surface);
+    border-radius: 6px;
+    padding: 0.2rem 1rem;
+}
+
+.node--subsection {
+    --num-w: 2.6rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--surface-container-high);
+}
+
+.node--subsection:first-child {
+    border-top: none;
+}
+
+.node--subsection>.node-head .node-number {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--sm-faint);
+}
+
+.node--subsection>.node-head .node-title {
+    font-size: 1.02rem;
+}
+
+.node--subsection>.node-head .node-summary {
+    font-size: 0.83rem;
+}
+
+.node--subsection>.node-head .node-chevron {
+    font-size: 1.1rem;
+}
+
+.node--subsection>.node-head .node-anchor {
+    right: 1.7rem;
+    top: 0.15rem;
+}
+
+.node--subsection>.node-body {
+    padding: 0.5rem 0 0.2rem calc(var(--num-w) + 0.9rem);
+}
+
+.node--subsection>.node-body>.node-details {
+    font-size: 0.97rem;
+}
+
+/* --- flash à l'arrivée par lien profond --- */
+.node.is-flashed>.node-head .node-title {
+    animation: flash-title 1.4s ease;
+}
+
+@keyframes flash-title {
+
+    0%,
+    60% {
+        color: var(--sm-primary);
+    }
+
+    100% {
+        color: var(--sm-text);
+    }
+}
+
+/* ============ LIENS INTERNES ============ */
+.gloss-ref {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted color-mix(in srgb, var(--sm-link) 55%, transparent);
+}
+
+.gloss-ref:hover {
+    color: var(--sm-link);
+    border-bottom-style: solid;
+}
+
+.bibref {
+    color: var(--sm-primary);
+    text-decoration: none;
+    border-bottom: 1px dotted color-mix(in srgb, var(--sm-primary) 40%, transparent);
+}
+
+.bibref:hover {
+    border-bottom-style: solid;
+}
+
+/* ============ PLAN (colonne de droite / tiroir mobile) ============ */
+.toc-panel {
+    position: sticky;
+    top: 7rem;
+    max-height: calc(100vh - 9rem);
+    overflow-y: auto;
+    align-self: start;
+    padding-right: 0.25rem;
+}
+
+.outline-heading {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sm-muted);
+    margin-bottom: 0.9rem;
+}
+
+.toc-panel ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.outline-part-label {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--part-accent, var(--sm-primary));
+    margin: 1.1rem 0 0.35rem;
+}
+
+.toc-panel a {
+    display: block;
+    padding: 0.22rem 0 0.22rem 0.75rem;
+    border-left: 2px solid var(--sm-rule);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--sm-muted);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-panel .outline-part-label a {
+    display: inline;
+    padding: 0;
+    border: none;
+    font: inherit;
+    color: inherit;
+}
+
+/* intro et conclusion : au niveau des parties, pas sous la partie qui précède */
+.toc-panel li.outline-loose {
+    margin: 1.1rem 0 0.35rem;
+}
+
+.toc-panel>ol>li.outline-loose:first-child {
+    margin-top: 0;
+}
+
+.toc-panel li.outline-loose>a {
+    padding-left: 0;
+    border-left: none;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--part-accent, var(--sm-primary));
+}
+
+.toc-panel a:hover {
+    color: var(--sm-primary);
+}
+
+.toc-panel a.is-current {
+    color: var(--sm-text);
+    font-weight: 600;
+    border-left-color: var(--part-accent, var(--sm-primary));
+}
+
+.toc-panel .outline-sections a {
+    padding-left: 1.5rem;
+    font-size: 0.78rem;
+}
+
+.toc-panel .outline-sections {
+    display: none;
+}
+
+.toc-panel li.is-current-chapter>.outline-sections {
+    display: block;
+}
+
+.outline-toggle,
+.outline-overlay {
+    display: none;
+}
+
+@media (max-width: 1099px) {
+    .toc-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(20rem, 85vw);
+        max-height: none;
+        align-self: stretch;
+        z-index: 60;
+        background: var(--sm-surface);
+        padding: 1.5rem 1.25rem;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.08);
+        transform: translateX(105%);
+        transition: transform 0.25s ease;
+    }
+
+    .toc-panel.is-open {
+        transform: none;
+    }
+
+    .toc-panel .outline-sections {
+        display: block;
+    }
+
+    .outline-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .outline-overlay.is-open {
+        display: block;
+    }
+
+    .outline-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 40;
+        padding: 0.65rem 1rem;
+        border: none;
+        border-radius: 999px;
+        background: var(--sm-primary);
+        color: var(--on-primary);
+        font-family: 'Manrope', sans-serif;
+        font-size: 0.85rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+    }
+
+    .outline-toggle .material-symbols-outlined {
+        font-size: 1.15rem;
+    }
+
+    .node-anchor {
+        display: none;
+    }
+
+    .summary-layout {
+        --part-indent: 0.5rem;
+        --part-col: 2rem;
+    }
+
+    .node--chapter {
+        --num-w: 2rem;
+    }
+
+    .node--chapter>.node-head {
+        padding: 1rem;
+    }
+
+    .node--chapter>.node-head .node-number {
+        font-size: 1.6rem;
+    }
+
+    .node--chapter>.node-head .node-title {
+        font-size: 1.25rem;
+    }
+
+    .node--chapter>.node-body {
+        margin: 0 1rem;
+        padding-left: 0;
+    }
+
+    .node--section>.node-body,
+    .node--subsection>.node-body {
+        padding-left: 0;
+    }
+
+    .node-summary {
+        margin-right: 0;
+    }
+
+    .node--chapter>.node-head .node-summary {
+        margin-right: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .node-body,
+    .node.is-flashed>.node-head .node-title {
+        animation: none;
+    }
+
+    .toc-panel {
+        transition: none;
+    }
+}
+
+/* ============ IMPRESSION : tout déplié, sans navigation ============ */
+@media print {
+
+    #header-placeholder,
+    #sidebar-placeholder,
+    #footer-placeholder,
+    .summary-controls,
+    .summary-links,
+    .toc-panel,
+    .outline-toggle,
+    .outline-overlay,
+    .node-anchor,
+    .node-chevron,
+    .chapter-refs {
+        display: none !important;
+    }
+
+    main {
+        padding-top: 0 !important;
+    }
+
+    .summary-layout {
+        display: block;
+    }
+
+    .node-body[hidden] {
+        display: block !important;
+    }
+
+    .node.is-hidden-by-filter {
+        display: block !important;
+    }
+
+    .node--chapter {
+        break-inside: avoid-page;
+        box-shadow: none !important;
+        border-color: var(--surface-dim) !important;
+    }
+
+    .gloss-ref,
+    .bibref {
+        color: inherit;
+        border: none;
+    }
+}

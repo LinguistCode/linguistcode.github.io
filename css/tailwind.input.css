@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* États actif / inactif : le script n'ajoute ou ne retire que la classe is-active.
+   Mêmes utilitaires qu'auparavant, simplement regroupés ici au lieu d'être recopiés
+   en chaînes de caractères dans le JavaScript. */
+@layer components {
+    /* Liens de l'en-tête (partials/header.html), page courante : core/layout.js */
+    .nav-link {
+        @apply font-['Newsreader'] italic font-medium;
+    }
+
+    .nav-link:not(.is-active) {
+        @apply text-zinc-600 dark:text-zinc-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors;
+    }
+
+    .nav-link.is-active {
+        @apply text-emerald-900 dark:text-emerald-400 border-b-2 border-emerald-900 dark:border-emerald-400 pb-1 translate-y-[1px] transition-transform;
+    }
+
+    /* Filtres par président de l'inventaire du corpus : pages/corpus.js */
+    .filter-btn {
+        @apply px-4 py-2 text-xs font-label uppercase tracking-wider rounded-sm transition-all;
+    }
+
+    .filter-btn:not(.is-active) {
+        @apply bg-surface-container-lowest hover:bg-surface-container-high text-on-surface border border-outline-variant/30;
+    }
+
+    .filter-btn.is-active {
+        @apply bg-primary text-on-primary;
+    }
+}

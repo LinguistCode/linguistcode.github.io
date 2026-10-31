@@ -1,0 +1,74 @@
+/* pages/research.css
+ * Research page (Research.html): theoretical frameworks grid, media carousel.
+ */
+
+/*Theoretical Approaches Section Styles */
+.theoretical-section {
+    margin-bottom: 6rem;
+}
+
+.theoretical-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+}
+
+.theoretical-cell {
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--surface-container);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.theoretical-cell.wide {
+    grid-column: span 3;
+}
+
+.theoretical-cell.narrow {
+    grid-column: span 2;
+}
+
+.theoretical-cell h3 {
+    font-family: 'Newsreader', serif;
+    font-size: 1.75rem;
+    color: var(--primary-container);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.theoretical-cell p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    color: var(--on-surface-variant);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+@media (max-width: 768px) {
+    .theoretical-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .theoretical-cell.wide,
+    .theoretical-cell.narrow {
+        grid-column: span 1;
+    }
+}
+
+.hoverbutton:hover {
+    background-color: #cff5da;
+    color: #165219;
+    font-weight: 1000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Masquer la barre de défilement du carousel des medias */
+#media-carousel {
+    scrollbar-width: none;
+}
+
+#media-carousel::-webkit-scrollbar {
+    display: none;
+}

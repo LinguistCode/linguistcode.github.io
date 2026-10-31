@@ -15,8 +15,9 @@
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
-    <link href="src/output.css" rel="stylesheet" />
-    <link href="style-main.css" rel="stylesheet" />
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/pages/index.css" rel="stylesheet" />
 </head>
 
 <body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
@@ -52,8 +53,8 @@
                 <!-- Ajout de "relative" et "group" sur le conteneur de l'image -->
                 <div
                     class="aspect-[4/5] bg-surface-container opacity-60 overflow-hidden rounded-sm shadow-xl relative group">
-                    <img alt="Trinity Library" class="w-full h-full object-cover contrast-125"
-                        data-alt="Illustration Homepage" src="src/trinity-library-dublin.jpg" />
+                    <img alt="Bibliothèque du Trinity College, Dublin" class="w-full h-full object-cover contrast-125"
+                        data-alt="Illustration de la page d'accueil" src="src/trinity-library-dublin.jpg" />
 
                     <!-- Crédit photo (Gris transparent, en bas à droite, visible au survol) -->
                     <div
@@ -67,7 +68,7 @@
                     class="absolute -bottom-6 -left-12 bg-white/90 backdrop-blur-md p-8 border border-outline-variant/10 shadow-2xl max-w-xs hidden xl:block">
                     <span class="font-headline italic text-primary text-lg block mb-2">Décrypter le discours, analyser
                         le langage.</span>
-                    <p class="font-body text-xs uppercase tracking-widest text-outline">La linguistique au coeurs des
+                    <p class="font-body text-xs uppercase tracking-widest text-outline">La linguistique au cœur des
                         questions de société</p>
                 </div>
             </div>
@@ -88,8 +89,8 @@
                         Critique du Discours</h3>
                     <p class="font-body text-on-surface-variant group-hover:text-on-primary/80 leading-relaxed">
                         Une analyse qualitative et quantitative de l'utilisation de la peur dans les discours
-                        présidentiels américains de 2000 à 2022, explorant les stratégies rhétoriques et les
-                        implications sociopolitiques. Ce travail cherche a définir précisement l'appel à la peur et à
+                        présidentiels américains de 2001 à 2021, explorant les stratégies rhétoriques et les
+                        implications sociopolitiques. Ce travail cherche à définir précisément l'appel à la peur et à
                         offrir une méthode d'identification de ces appels précise et réplicable.
                     </p>
                 </div>
@@ -101,7 +102,7 @@
                     <p class="font-body text-on-surface-variant group-hover:text-on-primary/80 leading-relaxed">
                         Cette partie de mes recherches vise à répertorier le vocabulaire de la peur employé par
                         différents acteurs politiques, en observant l'utilisation faite de ces termes et les stratégies
-                        discursives qui gouvernent ces emplois. A cela s'ajoute de nouvelles typologies des mots de la
+                        discursives qui gouvernent ces emplois. À cela s'ajoutent de nouvelles typologies des mots de la
                         peur, basées sur leurs fonctionnements lexico-grammaticaux.
 
                     </p>
@@ -113,7 +114,7 @@
                         Linguistique de Corpus</h3>
                     <p class="font-body text-on-surface-variant group-hover:text-on-primary/80 leading-relaxed">
                         Le travail en CDA est réalisé à la croisée de la linguistique de corpus. Il s'agit à terme de
-                        construire un corpus de discours présidentiels annotés permettant de reconnaitre et de classer
+                        construire un corpus de discours présidentiels annotés permettant de reconnaître et de classer
                         les différents appels à la peur.
                     </p>
                 </div>
@@ -128,7 +129,7 @@
                     class="font-label text-xs uppercase tracking-[0.3em] text-secondary-fixed-dim mb-4 block font-bold">En
                     cours</span>
                 <h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-4 leading-tight">
-                    La communication de la peur en politique:
+                    La communication de la peur en politique&nbsp;:
                 </h2>
                 <h3 class="font-headline text-2xl md:text-3xl text-primary font-bold mb-8 leading-tight">Une analyse
                     de la transmission et du fonctionnement de la peur dans le discours
@@ -136,9 +137,9 @@
                 </h3>
                 <p class="font-body text-lg text-on-surface-variant mb-8">
                     Cette thèse porte sur l'utilisation, la réception, et la création de la peur dans le discours
-                    présidentiel américain entre 2001 et 2022. Le corpus utilisé se compose de productions langagières
+                    présidentiel américain entre 2001 et 2021. Le corpus utilisé se compose de productions langagières
                     (écrites et orales) de différents acteurs politiques américains - qu'ils soient des représentants
-                    élus ou des activistes. Bien que fondamentalement un travail de recherche linguistique et
+                    élus ou des activistes. Bien qu'il s'agisse fondamentalement d'un travail de recherche linguistique et
                     rhétorique, des
                     notions de psychologie sociale et de science politique sont mobilisées pour mieux comprendre les
                     mécanismes de la peur et les stratégies discursives qui gouvernent son utilisation. Comme dans tous
@@ -177,7 +178,7 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="scripts.js" defer></script>
+    <script type="module" src="js/core/layout.js"></script>
 </body>
 
 </html>

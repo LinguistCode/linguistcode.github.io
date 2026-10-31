@@ -1,0 +1,35 @@
+/* base.css
+ * Shared by every page: page background and text, Material Symbols icons.
+ * The site palette itself (--primary, --on-surface…) comes from tailwind.config.js
+ * and is defined in css/tailwind.css.
+ */
+
+/* Dark theme shared by the terminal (app-pyScripts.html) and the bibliography's
+   detail pane. Colours used by only one of them stay in its own stylesheet. */
+:root {
+    --dark-canvas: #0d1117;
+    --dark-surface: #161b22;
+    --dark-border: #21262d;
+    --dark-border-strong: #30363d;
+    --dark-text: #e6edf3;
+    --dark-text-muted: #8b949e;
+    --dark-text-subtle: #6e7681;
+    --dark-blue: #58a6ff;
+    --dark-green: #3fb950;
+    --dark-purple: #d2a8ff;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--on-background);
+    font-family: 'Manrope', sans-serif;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Icons drawn filled (formerly style="font-variation-settings: 'FILL' 1") */
+.material-symbols-outlined.icon-filled {
+    font-variation-settings: 'FILL' 1;
+}

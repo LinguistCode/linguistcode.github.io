@@ -1,0 +1,8 @@
+/* pages/index.css
+ * Home page (index.html).
+ */
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aurélien Amet | Sommaire de la thèse</title>
+    <link rel="icon" type="image/png" href="src/favicon.png" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/components/annex-rail.css" rel="stylesheet" />
+    <link href="css/components/part-accents.css" rel="stylesheet" />
+    <link href="css/pages/summary.css" rel="stylesheet" />
+
+</head>
+
+<body class="font-body selection:bg-secondary-container bg-surface text-on-surface">
+
+    <div id="header-placeholder"></div>
+    <div id="sidebar-placeholder"></div>
+
+    <main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+
+        <section class="mb-12">
+            <h1 class="font-headline text-5xl md:text-7xl italic text-primary leading-tight mb-8">
+                Sommaire de la thèse
+            </h1>
+            <p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-3xl">
+                Résumé de chaque partie, chapitre, section et sous-section. Cliquez sur un titre pour afficher le
+                résumé détaillé et les subdivisions&nbsp;; les termes soulignés renvoient au glossaire, les références à
+                la
+                bibliographie.
+            </p>
+            <div class="summary-links">
+                <a class="summary-link" href="app-glossary.html">
+                    <span class="material-symbols-outlined" aria-hidden="true">abc</span>Glossaire
+                </a>
+                <a class="summary-link" href="app-bibliography.html">
+                    <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Bibliographie
+                </a>
+            </div>
+        </section>
+
+        <section class="summary-controls">
+            <input type="search" id="summary-search" class="summary-search"
+                placeholder="Rechercher dans les titres et les résumés..." aria-label="Rechercher dans le sommaire" />
+            <span class="summary-count" id="summary-count" aria-live="polite"></span>
+        </section>
+
+        <div class="summary-layout">
+            <div id="summary-tree">
+                <div id="loading-message" class="text-on-surface-variant italic font-headline text-xl">
+                    Chargement du sommaire...
+                </div>
+            </div>
+            <!-- colonne de droite / tiroir sur mobile-->
+            <aside class="toc-panel" id="outline-panel">
+                <div class="outline-actions">
+                    <button type="button" class="ctrl-btn" id="expand-all">
+                        <span class="material-symbols-outlined" aria-hidden="true">unfold_more</span>Tout déplier
+                    </button>
+                    <button type="button" class="ctrl-btn" id="collapse-all">
+                        <span class="material-symbols-outlined" aria-hidden="true">unfold_less</span>Tout replier
+                    </button>
+                </div>
+                <nav id="outline" aria-label="Plan de la thèse"></nav>
+            </aside>
+        </div>
+
+    </main>
+
+    <button type="button" class="outline-toggle" id="outline-toggle" aria-controls="outline-panel"
+        aria-expanded="false">
+        <span class="material-symbols-outlined" aria-hidden="true">toc</span>Plan
+    </button>
+    <div class="outline-overlay" id="outline-overlay"></div>
+
+    <div id="footer-placeholder"></div>
+    <script type="module" src="js/pages/summary.js"></script>
+
+</body>
+
+</html>

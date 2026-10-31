@@ -1,0 +1,368 @@
+/* pages/py-scripts.css
+ * Python scripts and interactive terminal (app-pyScripts.html).
+ */
+
+/* ============ WINDOW CHROME ============ */
+.terminal-window {
+    position: relative;
+    background-color: #0b0e14;
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(63, 185, 80, 0.04);
+    font-family: 'Fira Code', monospace;
+    color: var(--dark-text);
+}
+
+/* faint CRT scanlines + vignette, purely decorative, non-interactive */
+.terminal-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: repeating-linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 3px);
+    mix-blend-mode: overlay;
+}
+
+.terminal-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.55);
+}
+
+.window-bar {
+    background-color: var(--dark-surface);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--dark-border);
+    position: relative;
+    z-index: 6;
+}
+
+.window-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.dot.close {
+    background-color: #ff5f56;
+    cursor: pointer;
+    /* clic : efface et redémarre le terminal (terminal/engine.js) */
+}
+
+.dot.minimize {
+    background-color: #ffbd2e;
+}
+
+.dot.maximize {
+    background-color: #27c93f;
+}
+
+.window-title {
+    margin: 0 auto;
+    color: var(--dark-text-muted);
+    font-size: 0.85rem;
+    transform: translateX(-20px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.window-title .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--dark-green);
+    box-shadow: 0 0 6px var(--dark-green);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* ============ BODY / SCROLLBACK ============ */
+.terminal-body {
+    padding: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.terminal-scrollback {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 20px 24px 4px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    scroll-behavior: smooth;
+}
+
+.terminal-scrollback::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-scrollback::-webkit-scrollbar-track {
+    background: #0b0e14;
+}
+
+.terminal-scrollback::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+    border-radius: 4px;
+}
+
+.terminal-scrollback::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-border-strong);
+}
+
+.tl-line {
+    white-space: pre-wrap;
+    word-break: break-word;
+    opacity: 0;
+    animation: line-in 0.25s ease forwards;
+}
+
+@keyframes line-in {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tl-prompt {
+    color: #7ee787;
+}
+
+.tl-comment {
+    color: var(--dark-text-subtle);
+}
+
+.tl-info {
+    color: var(--dark-text);
+}
+
+.tl-success {
+    color: var(--dark-green);
+}
+
+.tl-error {
+    color: #ff7b72;
+}
+
+.tl-warn {
+    color: #d29922;
+}
+
+.tl-highlight {
+    color: var(--dark-purple);
+}
+
+/* ============ COMMAND SELECT BAR ============ */
+.terminal-cmdbar {
+    border-top: 1px solid var(--dark-border);
+    background-color: var(--dark-canvas);
+    padding: 14px 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.cmdbar-label {
+    color: var(--dark-text-subtle);
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+}
+
+.script-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.script-pill {
+    background-color: var(--dark-surface);
+    border: 1px solid var(--dark-border-strong);
+    color: var(--dark-text-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.script-pill:hover {
+    border-color: var(--dark-green);
+    color: var(--dark-text);
+}
+
+.script-pill.active {
+    background-color: rgba(63, 185, 80, 0.12);
+    border-color: var(--dark-green);
+    color: var(--dark-green);
+}
+
+.script-pill.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.script-pill.locked:hover {
+    border-color: var(--dark-border-strong);
+    color: var(--dark-text-muted);
+}
+
+/* ============ FORM AREA ============ */
+.terminal-formzone {
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--dark-border);
+    position: relative;
+    z-index: 2;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.terminal-input {
+    background-color: var(--dark-canvas);
+    border: 1px solid var(--dark-border-strong);
+    color: var(--dark-green);
+    padding: 8px 12px;
+    border-radius: 4px;
+    width: 100%;
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.terminal-input:focus {
+    outline: none;
+    border-color: var(--dark-green);
+    box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.15);
+}
+
+.terminal-btn {
+    background-color: #238636;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    font-family: inherit;
+}
+
+.terminal-btn:hover {
+    background-color: #2ea043;
+}
+
+.terminal-btn:active {
+    transform: scale(0.98);
+}
+
+.terminal-btn:disabled {
+    background-color: var(--dark-border);
+    color: var(--dark-text-subtle);
+    cursor: not-allowed;
+}
+
+/* download button of the KWIC classifier (formerly style="background-color:#1f6feb"):
+   two classes, so that it also wins over :hover and :disabled, as the inline style did */
+.terminal-btn.terminal-btn-download,
+.terminal-btn.terminal-btn-download:hover,
+.terminal-btn.terminal-btn-download:disabled {
+    background-color: #1f6feb;
+}
+
+/* sub-menu tabs used by scripts with multiple internal tools (e.g. corpus-stats.js) */
+.subtool-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.subtool-tab {
+    background-color: transparent;
+    border: 1px solid var(--dark-border);
+    color: var(--dark-text-subtle);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.subtool-tab:hover {
+    color: var(--dark-text);
+    border-color: var(--dark-border-strong);
+}
+
+.subtool-tab.active {
+    background-color: rgba(88, 166, 255, 0.1);
+    border-color: var(--dark-blue);
+    color: var(--dark-blue);
+}
+
+/* three-dot "processing" animation shown briefly before output prints */
+.tl-thinking span {
+    animation: think-dot 1.2s infinite;
+    opacity: 0.2;
+}
+
+.tl-thinking span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.tl-thinking span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes think-dot {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0.2;
+    }
+
+    30% {
+        opacity: 1;
+    }
+}
+
+/* download links printed in the scrollback (formerly style="color:#58a6ff;text-decoration:underline") */
+.tl-line .tl-download {
+    color: var(--dark-blue);
+    text-decoration: underline;
+}

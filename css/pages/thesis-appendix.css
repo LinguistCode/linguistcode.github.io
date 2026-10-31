@@ -1,0 +1,459 @@
+/* pages/thesis-appendix.css
+ * Page d'accueil « Thèse et annexes » (thesis-appendix.html) : plan de la thèse,
+ * bibliographie, annexes A–D. Couleurs des parties : components/part-accents.css.
+ */
+
+.pill {
+    background-color: #cff4dc94;
+    border: 1px solid #004d40cc;
+    color: var(--primary-container);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+/* ============ EN-TÊTES DE SECTION ============ */
+.section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-head h2 {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--primary-container);
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.section-head::after {
+    content: "";
+    flex-grow: 1;
+    height: 1px;
+    background-color: #e2e2de;
+    transform: translateY(-0.4rem);
+}
+
+/* ============ HAUT DE PAGE : LIRE LA THÈSE | BIBLIOGRAPHIE + ANNEXES ============ */
+.landing-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    margin-bottom: 3.5rem;
+}
+
+@media (max-width: 1024px) {
+    .landing-top {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+    }
+}
+
+/* --- table des matières --- */
+.toc-preview {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-part {
+    padding: 0.7rem 0 0.3rem;
+    border-top: 1px solid var(--surface-container);
+}
+
+.toc-part-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.15rem;
+}
+
+.toc-part-label {
+    flex-shrink: 0;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--part-accent, var(--primary-container));
+}
+
+.toc-part-title {
+    font-family: 'Newsreader', serif;
+    font-size: 1rem;
+    color: var(--on-surface-variant);
+}
+
+.toc-chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-chapter a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.3rem 0.5rem 0.3rem 0;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.toc-chapter a:hover,
+.toc-chapter a:focus-visible {
+    background-color: rgba(0, 77, 64, 0.05);
+    outline: none;
+}
+
+.toc-chapter-no {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--part-accent, var(--primary-container));
+    text-align: right;
+}
+
+.toc-chapter-title {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--on-surface);
+    transition: color 0.15s ease;
+}
+
+.toc-chapter a:hover .toc-chapter-title {
+    color: var(--primary-container);
+}
+
+.toc-chapter .material-symbols-outlined {
+    font-size: 1.1rem;
+    color: var(--outline-variant);
+    transition: color 0.15s ease, transform 0.2s ease;
+}
+
+.toc-chapter a:hover .material-symbols-outlined {
+    color: var(--primary-container);
+    transform: translateX(3px);
+}
+
+/* chapitres hors partie (introduction, conclusion) */
+.toc-loose {
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--surface-container);
+}
+
+.toc-preview>li:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.toc-open-full {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.25rem;
+    background-color: var(--primary-container);
+    color: var(--on-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: opacity 0.15s ease;
+}
+
+.toc-open-full:hover {
+    opacity: 0.9;
+}
+
+.toc-open-full .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.toc-status {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    color: var(--outline);
+}
+
+/* --- colonne de droite --- */
+.side-block+.side-block {
+    margin-top: 2rem;
+}
+
+@keyframes cardIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- carte bibliographie --- */
+.tool-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.1rem;
+    align-items: start;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--surface-container);
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: cardIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transition: border-color 0.3s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+/* la carte apparaît juste après le titre (anciennement style="animation-delay: 80ms") */
+.side-block .tool-card {
+    animation-delay: 80ms;
+}
+
+/* liseré qui se dessine en bas de carte au survol */
+.tool-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background-color: var(--primary-container);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tool-card:hover {
+    border-color: #cfe3dd;
+    box-shadow: 0 18px 40px -18px rgba(0, 77, 64, 0.28);
+    transform: translateY(-4px);
+}
+
+.tool-card:hover::after {
+    width: 100%;
+}
+
+.tool-card:active {
+    transform: translateY(-1px) scale(0.985);
+    transition-duration: 0.1s;
+}
+
+.tool-title {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    color: var(--on-surface);
+    margin-bottom: 0.4rem;
+    transition: color 0.3s ease;
+}
+
+.tool-card:hover .tool-title {
+    color: var(--primary-container);
+}
+
+.tool-desc {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+    margin-bottom: 0.75rem;
+}
+
+.appendix-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background-color: #f3f7f5;
+    transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tool-card:hover .appendix-icon-wrap {
+    background-color: var(--primary-container);
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.appendix-icon {
+    font-size: 1.5rem;
+    color: var(--primary-container);
+    transition: color 0.3s ease;
+}
+
+.tool-card:hover .appendix-icon {
+    color: var(--on-primary);
+}
+
+.appendix-arrow {
+    font-size: 1.35rem;
+    color: #9aa39e;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+}
+
+.tool-card:hover .appendix-arrow {
+    color: var(--primary-container);
+    transform: translate(3px, -3px);
+}
+
+.appendix-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* petit décor typographique en fond de carte, très discret */
+.appendix-card-glyph {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.25rem;
+    font-family: 'Newsreader', serif;
+    font-size: 5.5rem;
+    font-style: italic;
+    color: var(--primary-container);
+    opacity: 0.04;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.tool-card:hover .appendix-card-glyph {
+    opacity: 0.07;
+    transform: translateY(-4px);
+}
+
+/* sur téléphone, l'icône mange trop de largeur : je la retire */
+@media (max-width: 640px) {
+    .tool-card {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .tool-card .appendix-icon-wrap {
+        display: none;
+    }
+}
+
+/* --- liste des annexes A–D --- */
+.annex-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--surface-container);
+    opacity: 0;
+    transform: translateY(14px);
+    animation: cardIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) 160ms forwards;
+}
+
+.annex-list li+li {
+    border-top: 1px solid var(--surface-container);
+}
+
+.annex-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.7rem 1.25rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+/* repère vertical à gauche au survol, rappel du liseré des cartes */
+.annex-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--primary-container);
+    transform: scaleY(0);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.annex-row:hover {
+    background-color: #f6faf8;
+}
+
+.annex-row:hover::before {
+    transform: scaleY(1);
+}
+
+.annex-letter {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #9aa39e;
+    text-align: center;
+    transition: color 0.15s ease;
+}
+
+.annex-row:hover .annex-letter {
+    color: var(--primary-container);
+}
+
+.annex-title {
+    display: block;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    color: var(--on-surface);
+    transition: color 0.15s ease;
+}
+
+.annex-row:hover .annex-title {
+    color: var(--primary-container);
+}
+
+.annex-meta {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--outline);
+    margin-top: 0.1rem;
+}
+
+.annex-row .appendix-arrow {
+    font-size: 1.15rem;
+}
+
+.annex-row:hover .appendix-arrow {
+    color: var(--primary-container);
+    transform: translate(3px, -3px);
+}
+
+/* ============ ACCESSIBILITÉ ============ */
+.tool-card:focus-visible,
+.annex-row:focus-visible,
+.toc-open-full:focus-visible {
+    outline: 3px solid var(--primary-fixed-dim);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tool-card,
+    .annex-list {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .tool-card:hover {
+        transform: none;
+    }
+}
+    

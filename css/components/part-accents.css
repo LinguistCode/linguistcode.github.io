@@ -1,0 +1,25 @@
+/* components/part-accents.css
+ * Une couleur d'accent par partie de la thèse, dans l'ordre (sommaire commenté).
+ * Le script pose part-accent-1 … part-accent-5 sur une partie ou un chapitre ; tout ce qui
+ * est dessous lit --part-accent. Au-delà de 5 parties, le script reboucle sur la première.
+ */
+
+.part-accent-1 {
+    --part-accent: var(--primary);
+}
+
+.part-accent-2 {
+    --part-accent: #226092;
+}
+
+.part-accent-3 {
+    --part-accent: #8a5a2b;
+}
+
+.part-accent-4 {
+    --part-accent: #6b4f8a;
+}
+
+.part-accent-5 {
+    --part-accent: #2f6b6b;
+}

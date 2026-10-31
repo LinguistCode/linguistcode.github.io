@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Aurélien Amet | Bibliographie et annexes</title>
+    <title>Aurélien Amet | Thèse et annexes</title>
     <link rel="icon" type="image/png" href="src/favicon.png" />
 
     <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -16,343 +16,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
 
-    <link href="src/output.css" rel="stylesheet" />
-    <link href="style-main.css" rel="stylesheet" />
-    <link href="css/app-sidebar.css" rel="stylesheet" />
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/components/annex-rail.css" rel="stylesheet" />
+    <link href="css/components/part-accents.css" rel="stylesheet" />
+    <link href="css/pages/thesis-appendix.css" rel="stylesheet" />
 
-    <style>
-        /* ============ BIBLIOGRAPHIE ============ */
-        .biblio-band {
-            position: relative;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: start;
-            gap: 1.75rem;
-            background-color: #004d40;
-            color: #ffffff;
-            padding: 2.25rem 3rem;
-            text-decoration: none;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(14px);
-            animation: cardIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-        }
-
-        .biblio-band:hover {
-            box-shadow: 0 22px 48px -20px rgba(0, 77, 64, 0.55);
-            transform: translateY(-3px);
-        }
-
-        .biblio-band:active {
-            transform: translateY(-1px) scale(0.992);
-            transition-duration: 0.1s;
-        }
-
-        .biblio-band .appendix-icon-wrap {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .biblio-band:hover .appendix-icon-wrap {
-            background-color: #ffffff;
-            transform: rotate(-8deg) scale(1.06);
-        }
-
-        .biblio-band .appendix-icon {
-            color: #ffffff;
-        }
-
-        .biblio-band:hover .appendix-icon {
-            color: #004d40;
-        }
-
-        .biblio-title {
-            font-family: 'Newsreader', serif;
-            font-style: italic;
-            font-size: 2.3rem;
-            line-height: 1.1;
-            margin-bottom: 0.7rem;
-        }
-
-        .biblio-desc {
-            font-family: 'Manrope', sans-serif;
-            font-size: 1rem;
-            line-height: 1.65;
-            color: rgba(255, 255, 255, 0.82);
-            max-width: 60ch;
-            margin-bottom: 1.25rem;
-        }
-
-        .biblio-band .pill {
-            background-color: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.45);
-            color: #ffffff;
-        }
-
-        .biblio-band .appendix-arrow {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .biblio-band:hover .appendix-arrow {
-            color: #ffffff;
-            transform: translate(3px, -3px);
-        }
-
-        .biblio-glyph {
-            position: absolute;
-            right: 2rem;
-            bottom: -2rem;
-            font-family: 'Newsreader', serif;
-            font-style: italic;
-            font-size: 11rem;
-            line-height: 1;
-            color: #ffffff;
-            opacity: 0.06;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.4s ease;
-        }
-
-        .biblio-band:hover .biblio-glyph {
-            opacity: 0.1;
-            transform: translateY(-6px);
-        }
-
-        @media (max-width: 768px) {
-            .biblio-band {
-                grid-template-columns: 1fr auto;
-                padding: 1.75rem;
-            }
-
-            .biblio-band .appendix-icon-wrap {
-                grid-column: 1;
-            }
-
-            .biblio-band .biblio-body {
-                grid-column: 1 / -1;
-                grid-row: 2;
-            }
-
-            .biblio-band .appendix-arrow {
-                grid-column: 2;
-                grid-row: 1;
-            }
-
-            .biblio-title {
-                font-size: 1.9rem;
-            }
-        }
-
-        /* ============ EN-TÊTE DE SECTION « ANNEXES » ============ */
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .section-head h2 {
-            font-family: 'Newsreader', serif;
-            font-style: italic;
-            font-size: 2.25rem;
-            color: #004d40;
-            line-height: 1.2;
-            flex-shrink: 0;
-        }
-
-        .section-head::after {
-            content: "";
-            flex-grow: 1;
-            height: 1px;
-            background-color: #e2e2de;
-            transform: translateY(-0.4rem);
-        }
-
-        /* ============ GRILLE DES ANNEXES ============ */
-        .appendix-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 1.5rem;
-        }
-
-        .appendix-card {
-            grid-column: span 3;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            background-color: #ffffff;
-            border: 1px solid #eeeeee;
-            padding: 2.5rem;
-            text-decoration: none;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(14px);
-            animation: cardIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-            transition: border-color 0.3s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-        }
-
-        @media (max-width: 1024px) {
-            .appendix-card {
-                grid-column: span 6;
-            }
-        }
-
-        @keyframes cardIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* liseré qui se dessine en bas de carte au survol */
-        .appendix-card::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 2px;
-            width: 0%;
-            background-color: #004d40;
-            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .appendix-card:hover {
-            border-color: #cfe3dd;
-            box-shadow: 0 18px 40px -18px rgba(0, 77, 64, 0.28);
-            transform: translateY(-4px);
-        }
-
-        .appendix-card:hover::after {
-            width: 100%;
-        }
-
-        .appendix-card:active {
-            transform: translateY(-1px) scale(0.985);
-            transition-duration: 0.1s;
-        }
-
-        .appendix-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.75rem;
-        }
-
-        .appendix-icon-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 3rem;
-            height: 3rem;
-            border-radius: 9999px;
-            background-color: #f3f7f5;
-            transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .appendix-card:hover .appendix-icon-wrap {
-            background-color: #004d40;
-            transform: rotate(-8deg) scale(1.06);
-        }
-
-        .appendix-icon {
-            font-size: 1.5rem;
-            color: #004d40;
-            transition: color 0.3s ease;
-        }
-
-        .appendix-card:hover .appendix-icon {
-            color: #ffffff;
-        }
-
-        .appendix-arrow {
-            font-size: 1.35rem;
-            color: #9aa39e;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
-        }
-
-        .appendix-card:hover .appendix-arrow {
-            color: #004d40;
-            transform: translate(3px, -3px);
-        }
-
-        .appendix-index {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            color: #9aa39e;
-            margin-bottom: 0.6rem;
-            display: block;
-        }
-
-        .appendix-title {
-            font-family: 'Newsreader', serif;
-            font-style: italic;
-            font-size: 1.9rem;
-            color: #1a1c1c;
-            line-height: 1.2;
-            margin-bottom: 0.85rem;
-            transition: color 0.3s ease;
-        }
-
-        .appendix-card:hover .appendix-title {
-            color: #004d40;
-        }
-
-        .appendix-desc {
-            font-family: 'Manrope', sans-serif;
-            font-size: 0.95rem;
-            color: #3f4945;
-            line-height: 1.65;
-            flex-grow: 1;
-            margin-bottom: 1.75rem;
-        }
-
-        .appendix-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        /* petit décor typographique en fond de carte, très discret */
-        .appendix-card-glyph {
-            position: absolute;
-            right: 1.25rem;
-            bottom: 0.5rem;
-            font-family: 'Newsreader', serif;
-            font-size: 6.5rem;
-            font-style: italic;
-            color: #004d40;
-            opacity: 0.04;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.4s ease;
-        }
-
-        .appendix-card:hover .appendix-card-glyph {
-            opacity: 0.07;
-            transform: translateY(-4px);
-        }
-
-        /* ============ ACCESSIBILITÉ ============ */
-        .biblio-band:focus-visible,
-        .appendix-card:focus-visible {
-            outline: 3px solid #94d3c1;
-            outline-offset: 3px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .biblio-band,
-            .appendix-card {
-                animation: none;
-                opacity: 1;
-                transform: none;
-            }
-
-            .biblio-band:hover,
-            .appendix-card:hover {
-                transform: none;
-            }
-        }
-    </style>
 </head>
 
 <body class="font-body selection:bg-secondary-container bg-surface text-on-surface">
@@ -362,134 +31,123 @@
 
     <main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
 
-        <section class="mb-16">
-            <h1 class="font-headline text-5xl md:text-7xl italic text-primary leading-tight mb-8">
-                Bibliographie et annexes
+        <section class="mb-10">
+            <h1 class="font-headline text-5xl md:text-7xl italic text-primary leading-tight mb-6">
+                Thèse et annexes
             </h1>
             <p class="font-body text-lg text-on-surface-variant leading-relaxed max-w-3xl">
-                Cette page donne accès à la bibliographie annotée de la thèse, puis à ses annexes : discours du
-                corpus, relevés d'occurrences, scripts Python utilisés et glossaire des notions mobilisées. Chaque
-                vignette ouvre une interface dédiée et interrogeable. Le menu flottant à gauche permet de naviguer
-                entre chaque section et de revenir sur cette page.
+                Cette page donne accès au sommaire commenté de la thèse et à sa bibliographie annotée, puis à ses
+                annexes&nbsp;: discours du corpus, relevés d'occurrences, scripts Python utilisés et glossaire des
+                notions
+                mobilisées. Chaque vignette ouvre une interface dédiée et interrogeable. Le menu flottant à gauche
+                permet de naviguer entre ces pages et de revenir sur celle-ci.
             </p>
         </section>
 
-        <!-- Bibliographie  -->
-        <section class="mb-20" aria-labelledby="biblio-heading">
-            <a href="app-bibliography.html" class="biblio-band" style="animation-delay: 0ms">
-                <span class="biblio-glyph" aria-hidden="true">§</span>
-                <div class="appendix-icon-wrap">
-                    <span class="material-symbols-outlined appendix-icon" aria-hidden="true">auto_stories</span>
+        <div class="landing-top">
+
+            <!-- Lire la thèse : table des matières générée depuis src/thesis-summary.json -->
+            <section aria-labelledby="read-heading">
+                <div class="section-head">
+                    <h2 id="read-heading">Lire la thèse</h2>
                 </div>
-                <div class="biblio-body">
-                    <h2 id="biblio-heading" class="biblio-title">Bibliographie annotée</h2>
-                    <p class="biblio-desc">
-                        L'ensemble des ouvrages et articles mobilisés dans la thèse, avec fiches de lecture, citations
-                        clés et cadre théorique associé à chaque référence.
-                    </p>
-                    <div class="appendix-tags">
-                        <span class="pill">Recherche &amp; filtres</span>
-                        <span class="pill">Index par chapitre</span>
-                        <span class="pill">Relations entre publications</span>
-                    </div>
-                </div>
-                <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
-            </a>
-        </section>
+                <ol class="toc-preview" id="toc-preview">
+                    <li class="toc-status">Chargement du plan...</li>
+                </ol>
+                <a class="toc-open-full" href="app-summary.html">
+                    Ouvrir le sommaire commenté
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+            </section>
 
-        <!-- Annexes A–D -->
-        <section class="mb-24" aria-labelledby="annexes-heading">
-            <div class="section-head">
-                <h2 id="annexes-heading">Annexes</h2>
+            <!-- Colonne de droite : bibliographie, puis les quatre annexes ensemble -->
+            <div>
+                <section class="side-block" aria-labelledby="biblio-heading">
+                    <div class="section-head">
+                        <h2 id="biblio-heading">Bibliographie</h2>
+                    </div>
+                    <a href="app-bibliography.html" class="tool-card">
+                        <span class="appendix-card-glyph" aria-hidden="true">§</span>
+                        <div class="appendix-icon-wrap">
+                            <span class="material-symbols-outlined appendix-icon" aria-hidden="true">auto_stories</span>
+                        </div>
+                        <div>
+                            <h3 class="tool-title"><span data-count="bibliography">472</span> références annotées</h3>
+                            <p class="tool-desc">
+                                Ouvrages et articles cités, avec fiches de lecture et cadre théorique.
+                            </p>
+                            <div class="appendix-tags">
+                                <span class="pill">Index par chapitre</span>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
+                    </a>
+                </section>
+
+                <section class="side-block" aria-labelledby="annexes-heading">
+                    <div class="section-head">
+                        <h2 id="annexes-heading">Annexes</h2>
+                    </div>
+                    <!-- la description complète de chaque annexe est dans l'attribut title (tooltip) -->
+                    <ol class="annex-list">
+                        <li>
+                            <a href="app-corpus.html" class="annex-row"
+                                title="L'intégralité des fichiers du corpus. Possibilité de rechercher un fichier à partir d'une chaîne de caractères, par président et par année.">
+                                <span class="annex-letter">A</span>
+                                <span>
+                                    <span class="annex-title">Corpus</span>
+                                    <span class="annex-meta">3 343 fichiers, par président et par année</span>
+                                </span>
+                                <span class="material-symbols-outlined appendix-arrow"
+                                    aria-hidden="true">arrow_outward</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="app-data.html" class="annex-row"
+                                title="Jeux de données bruts et résultats statistiques produits au fil de l'analyse.">
+                                <span class="annex-letter">B</span>
+                                <span>
+                                    <span class="annex-title">Relevés d'occurrences</span>
+                                    <span class="annex-meta">Données brutes et résultats statistiques (Excel)</span>
+                                </span>
+                                <span class="material-symbols-outlined appendix-arrow"
+                                    aria-hidden="true">arrow_outward</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="app-pyScripts.html" class="annex-row"
+                                title="Les scripts utilisés lors du travail de recherche.">
+                                <span class="annex-letter">C</span>
+                                <span>
+                                    <span class="annex-title">Scripts Python</span>
+                                    <span class="annex-meta">Code commenté, console interactive</span>
+                                </span>
+                                <span class="material-symbols-outlined appendix-arrow"
+                                    aria-hidden="true">arrow_outward</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="app-glossary.html" class="annex-row"
+                                title="Définitions des concepts et notions employés dans la thèse, avec renvois croisés entre entrées liées.">
+                                <span class="annex-letter">D</span>
+                                <span>
+                                    <span class="annex-title">Glossaire</span>
+                                    <span class="annex-meta"><span data-count="glossary">66</span> notions, avec renvois
+                                        croisés</span>
+                                </span>
+                                <span class="material-symbols-outlined appendix-arrow"
+                                    aria-hidden="true">arrow_outward</span>
+                            </a>
+                        </li>
+                    </ol>
+                </section>
             </div>
-
-            <div class="appendix-grid">
-
-                <a href="app-corpus.html" class="appendix-card" style="animation-delay: 120ms">
-                    <span class="appendix-card-glyph" aria-hidden="true">⁂</span>
-                    <div class="appendix-card-top">
-                        <div class="appendix-icon-wrap">
-                            <span class="material-symbols-outlined appendix-icon" aria-hidden="true">dataset</span>
-                        </div>
-                        <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
-                    </div>
-                    <span class="appendix-index">ANNEXE A</span>
-                    <h3 class="appendix-title">Corpus</h3>
-                    <p class="appendix-desc">
-                        L'intégralité des fichiers du corpus. Possibilité de rechercher un fichier à partiri d'une
-                        chaîne de caractères, par président et par année.
-                    </p>
-                    <div class="appendix-tags">
-                        <span class="pill">3 343 fichers</span>
-                    </div>
-                </a>
-
-                <a href="app-data.html" class="appendix-card" style="animation-delay: 200ms">
-                    <span class="appendix-card-glyph" aria-hidden="true">%</span>
-                    <div class="appendix-card-top">
-                        <div class="appendix-icon-wrap">
-                            <span class="material-symbols-outlined appendix-icon" aria-hidden="true">bar_chart</span>
-                        </div>
-                        <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
-                    </div>
-                    <span class="appendix-index">ANNEXE B</span>
-                    <h3 class="appendix-title">Relevés d'occurrences</h3>
-                    <p class="appendix-desc">
-                        Jeux de données bruts et résultats statistiques produits au fil de l'analyse.
-                    </p>
-                    <div class="appendix-tags">
-                        <span class="pill">Données brutes</span>
-                        <span class="pill">Fichiers Excels</span>
-                    </div>
-                </a>
-
-                <a href="app-pyScripts.html" class="appendix-card" style="animation-delay: 280ms">
-                    <span class="appendix-card-glyph" aria-hidden="true">&lt;/&gt;</span>
-                    <div class="appendix-card-top">
-                        <div class="appendix-icon-wrap">
-                            <span class="material-symbols-outlined appendix-icon" aria-hidden="true">terminal</span>
-                        </div>
-                        <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
-                    </div>
-                    <span class="appendix-index">ANNEXE C</span>
-                    <h3 class="appendix-title">Scripts Python</h3>
-                    <p class="appendix-desc">
-                        Les scripts utilisés lors du travail de recherche.
-                    </p>
-                    <div class="appendix-tags">
-                        <span class="pill">Code commenté</span>
-                        <span class="pill">Console interactive</span>
-                    </div>
-                </a>
-
-                <a href="app-glossary.html" class="appendix-card" style="animation-delay: 360ms">
-                    <span class="appendix-card-glyph" aria-hidden="true">?</span>
-                    <div class="appendix-card-top">
-                        <div class="appendix-icon-wrap">
-                            <span class="material-symbols-outlined appendix-icon" aria-hidden="true">abc</span>
-                        </div>
-                        <span class="material-symbols-outlined appendix-arrow" aria-hidden="true">arrow_outward</span>
-                    </div>
-                    <span class="appendix-index">ANNEXE D</span>
-                    <h3 class="appendix-title">Glossaire</h3>
-                    <p class="appendix-desc">
-                        Définitions des concepts et notions employés dans la thèse, avec renvois croisés
-                        entre entrées liées.
-                    </p>
-                    <div class="appendix-tags">
-                        <span class="pill">66 notions</span>
-                        <span class="pill">Renvois croisés</span>
-                    </div>
-                </a>
-
-            </div>
-        </section>
+        </div>
 
     </main>
 
     <div id="footer-placeholder"></div>
-    <script src="scripts.js" defer></script>
-    <script src="js/app-sidebar.js" defer></script>
+    <script type="module" src="js/pages/thesis-appendix.js"></script>
 
 </body>
 

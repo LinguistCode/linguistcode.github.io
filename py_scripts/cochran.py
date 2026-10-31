@@ -15,8 +15,8 @@ def calculer_echantillon_cochran():
     ### ---------------------
     try:
         # N = total number of lines in the population (whole concordance).
-        N_input = input("-> Taille totale de la population (N) [Défaut: 9958] : ")
-        N = int(N_input) if N_input.strip() else 9958
+        N_input = input("-> Taille totale de la population (N) [Défaut: 9318] : ")
+        N = int(N_input) if N_input.strip() else 9318
 
         # Z = z-score for the confidence level (1.96 -> 95%).
         Z_input = input("-> Valeur de l'écart-réduit (Z) [Défaut: 1.96 pour 95%] : ")
