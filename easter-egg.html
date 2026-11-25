@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Page cachée : aucun lien depuis le site, et pas d'indexation -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Thesis or Terror</title>
+    <link rel="icon" type="image/png" href="src/favicon.png" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;600;800&display=swap"
+        rel="stylesheet" />
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/pages/easter-egg.css" rel="stylesheet" />
+</head>
+
+<body class="egg-body">
+
+    <main class="egg-main">
+        <header class="egg-header">
+            <p class="egg-kicker">Appendix E (not submitted to the jury)</p></br>
+            <h1 class="egg-title">Thesis or Terror</h1>
+            <p class="egg-subtitle">Jump over fear lexemes. Drink coffee, get funding, avoid reviewer 2.</p><br>
+        </header>
+
+        <div class="egg-frame">
+            <canvas id="egg-canvas" class="egg-canvas" aria-label="Game: a tiny PhD student jumps over words"
+                role="img"></canvas>
+        </div>
+
+        <div class="egg-controls">
+            <p><kbd>Space</kbd> / <kbd>↑</kbd> or tap to jump (hold = higher)
+                · <kbd>↓</kbd> or hold the left edge to duck
+                · <kbd>P</kbd> pause · <kbd>M</kbd> sound</p>
+            <button id="egg-sound" class="egg-button" type="button" aria-pressed="false">Sound: off</button>
+        </div>
+
+        <p class="egg-portrait-hint">Tip: turn your phone sideways, it plays better.</p>
+
+        <a class="egg-back" href="index.html">← Back to serious matters</a>
+    </main>
+
+    <script type="module" src="js/pages/easter-egg.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,295 @@
+/* pages/jeux.css
+ * Page cachée jeux.html (bingo, Feardle, Who said it?).
+ * Mobile d'abord : le public joue sur téléphone. Couleurs : palette du site (variables de tailwind.css).
+ */
+
+.games {
+    --ok: var(--primary-container);
+    --near: #b5852a;
+    --miss: var(--outline);
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.games-title {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 2.25rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.games-tabs {
+    display: flex;
+    gap: .25rem;
+    border-bottom: 1px solid var(--outline-variant);
+    margin-bottom: 1.25rem;
+}
+
+.games-tabs button {
+    flex: 1;
+    padding: .6rem .25rem;
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--on-surface-variant);
+    border-bottom: 3px solid transparent;
+}
+
+.games-tabs button[aria-selected="true"] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.games-intro {
+    font-size: .9rem;
+    color: var(--on-surface-variant);
+    margin-bottom: 1rem;
+}
+
+.games-btn {
+    padding: .6rem 1.1rem;
+    border-radius: .5rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+}
+
+.games-btn:disabled { cursor: default; }
+
+.games-btn--ghost {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--outline-variant);
+}
+
+.games-footer {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--outline);
+}
+
+/* --- Bingo -------------------------------------------------------------- */
+
+/* Sélecteur de langue : drapeaux dessinés en CSS, mascotte emoji par-dessus */
+.bingo-langs {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .6rem;
+    margin-bottom: .75rem;
+}
+
+.bingo-langs-label {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    color: var(--on-surface-variant);
+    margin-right: auto;
+}
+
+.flag-btn {
+    position: relative;
+    padding: 3px;
+    border-radius: .35rem;
+    border: 2px solid transparent;
+    opacity: .5;
+    transition: transform .15s, opacity .15s;
+}
+
+.flag-btn[aria-checked="true"] {
+    opacity: 1;
+    border-color: var(--primary);
+    transform: rotate(-4deg) scale(1.08);
+}
+
+.flag {
+    display: block;
+    width: 3.2rem;
+    height: 2.1rem;
+    border-radius: .2rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .25);
+}
+
+.flag--fr {
+    background: linear-gradient(90deg, #0055a4 0 33.4%, #fff 33.4% 66.6%, #ef4135 66.6%);
+}
+
+.flag--us {
+    background:
+        linear-gradient(#3c3b6e, #3c3b6e) top left / 42% 54% no-repeat,
+        repeating-linear-gradient(#b22234 0 7.69%, #fff 7.69% 15.38%);
+}
+
+.flag-mascot {
+    position: absolute;
+    right: -.55rem;
+    bottom: -.55rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3));
+}
+
+.flag-btn[data-lang="fr"] .flag-mascot { transform: rotate(-35deg); }
+
+.bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .3rem;
+}
+
+.bingo-cell {
+    aspect-ratio: 1;
+    padding: .2rem;
+    border-radius: .4rem;
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    font-size: clamp(.55rem, 2.4vw, .75rem);
+    line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    color: var(--on-surface);
+}
+
+.bingo-cell.is-checked {
+    background: var(--secondary-container);
+    border-color: var(--secondary);
+    text-decoration: line-through;
+    text-decoration-color: var(--secondary);
+}
+
+.bingo-cell.is-free { font-style: italic; }
+
+.bingo-cell.is-win {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    text-decoration: none;
+}
+
+.bingo-status {
+    min-height: 2.5rem;
+    margin: .75rem 0;
+    text-align: center;
+    font-family: 'Newsreader', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* --- Feardle ------------------------------------------------------------ */
+
+.feardle-meta {
+    font-family: 'Fira Code', monospace;
+    font-size: .8rem;
+    color: var(--outline);
+    margin-bottom: .5rem;
+}
+
+.feardle-board {
+    display: grid;
+    gap: .3rem;
+    margin: 0 auto;
+    max-width: calc(var(--cols) * 3.4rem);
+}
+
+.feardle-row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: .3rem;
+}
+
+.feardle-tile {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--outline-variant);
+    border-radius: .3rem;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(1rem, 5vw, 1.5rem);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.feardle-tile.is-filled { border-color: var(--outline); }
+.feardle-tile.is-correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+.feardle-tile.is-present { background: var(--near); border-color: var(--near); color: #fff; }
+.feardle-tile.is-absent { background: var(--miss); border-color: var(--miss); color: #fff; }
+
+.feardle-msg {
+    min-height: 1.5rem;
+    margin: .75rem 0 .5rem;
+    text-align: center;
+}
+
+.feardle-actions {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+
+.feardle-keys {
+    display: grid;
+    gap: .35rem;
+}
+
+.feardle-keyrow {
+    display: flex;
+    justify-content: center;
+    gap: .25rem;
+}
+
+.feardle-key {
+    flex: 1;
+    max-width: 2.6rem;
+    padding: .85rem 0;
+    border-radius: .35rem;
+    background: var(--surface-container-high);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .85rem;
+}
+
+.feardle-key.is-wide { max-width: 4.2rem; flex: 1.6; font-size: .7rem; }
+.feardle-key.is-correct { background: var(--ok); color: #fff; }
+.feardle-key.is-present { background: var(--near); color: #fff; }
+.feardle-key.is-absent { background: var(--miss); color: #fff; opacity: .6; }
+
+/* --- Who said it? ------------------------------------------------------- */
+
+.wsi-progress {
+    font-family: 'Fira Code', monospace;
+    font-size: .8rem;
+    color: var(--outline);
+    margin-bottom: .5rem;
+}
+
+.wsi-kwic {
+    padding: 1rem;
+    border-left: 3px solid var(--primary);
+    background: var(--surface-container-low);
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.wsi-node { font-style: normal; color: var(--primary); }
+
+.wsi-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .5rem;
+}
+
+.wsi-choice.is-right { background: var(--ok); }
+.wsi-choice.is-wrong { background: var(--error); }
+.wsi-choice:disabled:not(.is-right):not(.is-wrong) { opacity: .45; }
+
+.wsi-feedback {
+    min-height: 3rem;
+    margin: 1rem 0;
+    font-size: .95rem;
+}
