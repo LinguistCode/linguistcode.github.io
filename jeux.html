@@ -17,25 +17,33 @@
 
     <link href="css/tailwind.css" rel="stylesheet" />
     <link href="css/base.css" rel="stylesheet" />
+    <link href="css/components/egg-shell.css" rel="stylesheet" />
     <link href="css/pages/jeux.css" rel="stylesheet" />
 </head>
 
-<body>
-    <main class="games">
-        <h1 class="games-title">Meanwhile…</h1>
+<body class="egg-body">
+    <main class="egg-main games">
+        <header class="egg-header">
+            <p class="egg-kicker">Appendix F (for the audience)</p>
+            <h1 class="egg-title">Meanwhile…</h1>
+            <p class="egg-subtitle">Three games to survive a PhD defence.</p>
+        </header>
 
         <nav class="games-tabs" role="tablist">
-            <button type="button" role="tab" data-tab="bingo">Bingo</button>
-            <button type="button" role="tab" data-tab="feardle">Feardle</button>
-            <button type="button" role="tab" data-tab="who">Who said it?</button>
+            <button type="button" role="tab" class="egg-button" data-tab="bingo">Bingo</button>
+            <button type="button" role="tab" class="egg-button" data-tab="feardle">Feardle</button>
+            <button type="button" role="tab" class="egg-button" data-tab="who">Who said it?</button>
         </nav>
 
-        <section id="bingo" role="tabpanel" class="games-panel"></section>
-        <section id="feardle" role="tabpanel" class="games-panel" hidden></section>
-        <section id="who" role="tabpanel" class="games-panel" hidden></section>
+        <div class="egg-frame games-frame">
+            <section id="bingo" role="tabpanel" class="games-panel"></section>
+            <section id="feardle" role="tabpanel" class="games-panel" hidden></section>
+            <section id="who" role="tabpanel" class="games-panel" hidden></section>
+        </div>
 
         <p class="games-footer">Please keep your phone on silent, tell me your score at the break.</p>
 
+        <a class="egg-back" href="easter-egg.html">← Back to Thesis or Terror</a>
     </main>
 
     <script type="module" src="js/pages/jeux.js"></script>

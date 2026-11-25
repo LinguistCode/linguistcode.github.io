@@ -17,6 +17,7 @@
         rel="stylesheet" />
     <link href="css/tailwind.css" rel="stylesheet" />
     <link href="css/base.css" rel="stylesheet" />
+    <link href="css/components/egg-shell.css" rel="stylesheet" />
     <link href="css/pages/easter-egg.css" rel="stylesheet" />
 </head>
 
@@ -42,6 +43,19 @@
         </div>
 
         <p class="egg-portrait-hint">Tip: turn your phone sideways, it plays better.</p>
+
+        <section class="egg-secret" aria-label="Appendix F">
+            <p class="egg-kicker">Appendix F (classified)</p>
+            <form class="egg-secret-form" autocomplete="off">
+                <input class="egg-secret-input" type="password" name="password" placeholder="password"
+                    aria-label="Password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+                <button class="egg-button" type="submit">Unlock</button>
+            </form>
+            <p class="egg-secret-msg" aria-live="polite"></p>
+            <button class="egg-secret-hint" type="button">hint</button>
+            <p class="egg-secret-hint-msg" aria-live="polite"></p>
+            <a class="egg-button egg-secret-link" hidden>Open Appendix F →</a>
+        </section>
 
         <a class="egg-back" href="index.html">← Back to serious matters</a>
     </main>

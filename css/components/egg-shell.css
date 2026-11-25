@@ -1,0 +1,76 @@
+/* components/egg-shell.css
+ * Habillage commun aux pages cachées easter-egg.html et jeux.html :
+ * fond vert, en-tête (kicker, titre, sous-titre), cadre « papier », boutons pilule, lien retour.
+ */
+
+.egg-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, rgba(148, 211, 193, 0.18), transparent 60%),
+        var(--primary);
+    color: var(--on-primary);
+}
+
+.egg-main {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+}
+
+.egg-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.egg-title {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.egg-subtitle {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    opacity: 0.85;
+}
+
+.egg-frame {
+    width: 100%;
+    padding: 0.5rem;
+    background: #f3ead8;
+    border-radius: 0.5rem;
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+}
+
+.egg-button {
+    font: inherit;
+    font-size: 0.8rem;
+    color: inherit;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.egg-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.egg-back {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--primary-fixed-dim, #94d3c1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

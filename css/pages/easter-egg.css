@@ -1,57 +1,12 @@
 /* pages/easter-egg.css
  * Page cachée (easter-egg.html) : jeu « Thèse ou terreur ».
  * Le jeu lui-même est dessiné dans le canvas par js/pages/easter-egg.js.
+ * Fond, titres, cadre « papier », boutons et lien retour : css/components/egg-shell.css.
  */
 
-.egg-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, rgba(148, 211, 193, 0.18), transparent 60%),
-        var(--primary);
-    color: var(--on-primary);
-}
-
-.egg-main {
-    max-width: 52rem;
-    margin: 0 auto;
-    padding: 2.5rem 1rem 3rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    text-align: center;
-}
-
-.egg-kicker {
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    opacity: 0.7;
-}
-
-.egg-title {
-    font-family: 'Newsreader', serif;
-    font-size: clamp(2.2rem, 6vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-}
-
-.egg-subtitle {
-    font-family: 'Newsreader', serif;
-    font-style: italic;
-    font-size: 1.15rem;
-    opacity: 0.85;
-}
-
 .egg-frame {
-    width: 100%;
     /* Le canvas (ratio 2,5:1) tient toujours dans la hauteur de l'écran */
     max-width: calc((100vh - 1rem) * 2.5);
-    padding: 0.5rem;
-    background: #f3ead8;
-    border-radius: 0.5rem;
-    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
 }
 
 .egg-canvas {
@@ -86,21 +41,6 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
-.egg-button {
-    font: inherit;
-    font-size: 0.8rem;
-    color: inherit;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
-    background: transparent;
-    cursor: pointer;
-}
-
-.egg-button:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
 .egg-portrait-hint {
     display: none;
     font-size: 0.8rem;
@@ -113,12 +53,90 @@
     }
 }
 
-.egg-back {
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--primary-fixed-dim, #94d3c1);
-    text-decoration: underline;
+/* Annexe F : formulaire du mot de passe (js/components/secret-link.js) */
+.egg-secret {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.egg-secret-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.egg-secret-form.is-wrong {
+    animation: egg-shake 0.35s;
+}
+
+.egg-secret-input {
+    width: 11rem;
+    font: inherit;
+    font-size: 16px; /* évite le zoom automatique d'iOS sur les champs < 16 px */
+    color: inherit;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.egg-secret-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.egg-secret-msg {
+    min-height: 1.2em;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.egg-secret-link {
+    text-decoration: none;
+    background: #f3ead8;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.egg-secret-link:hover {
+    background: #fff;
+}
+
+/* Bouton d'indice : volontairement discret */
+.egg-secret-hint {
+    font: inherit;
+    font-size: 0.75rem;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0.1rem 0.3rem;
+    opacity: 0.45;
+    text-decoration: underline dotted;
     text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.egg-secret-hint:hover {
+    opacity: 0.8;
+}
+
+.egg-secret-hint-msg {
+    max-width: 30rem;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.egg-secret-hint-msg:empty {
+    display: none;
+}
+
+@keyframes egg-shake {
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
 }
 
 /* Téléphone en paysage : on réduit l'en-tête pour garder le jeu à l'écran */

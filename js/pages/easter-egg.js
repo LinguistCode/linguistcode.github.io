@@ -15,6 +15,8 @@
  * -------------------------------------------------------------
  */
 
+import { initSecretLink } from "../components/secret-link.js";
+
 // ---------- Réglages ----------
 const W = 600;                // largeur logique du canvas
 const H = 240;                // hauteur logique
@@ -1275,3 +1277,6 @@ resize();
     resize();
     requestAnimationFrame(frame);
 });
+
+// ---------- Annexe F : mot de passe vers jeux.html ----------
+initSecretLink(document.querySelector('.egg-secret'));

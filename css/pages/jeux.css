@@ -1,6 +1,7 @@
 /* pages/jeux.css
  * Page cachée jeux.html (bingo, Feardle, Who said it?).
  * Mobile d'abord : le public joue sur téléphone. Couleurs : palette du site (variables de tailwind.css).
+ * Fond, en-tête, cadre « papier » et boutons pilule : css/components/egg-shell.css (partagé avec easter-egg.html).
  */
 
 .games {
@@ -8,37 +9,28 @@
     --near: #b5852a;
     --miss: var(--outline);
     max-width: 34rem;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
 }
 
-.games-title {
-    font-family: 'Newsreader', serif;
-    font-style: italic;
-    font-size: 2.25rem;
-    color: var(--primary);
-    margin-bottom: 1rem;
-}
-
+/* Onglets : boutons pilule de egg-shell.css ; l'onglet actif prend la couleur du papier */
 .games-tabs {
     display: flex;
-    gap: .25rem;
-    border-bottom: 1px solid var(--outline-variant);
-    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
 }
 
-.games-tabs button {
-    flex: 1;
-    padding: .6rem .25rem;
-    font-weight: 600;
-    font-size: .9rem;
-    color: var(--on-surface-variant);
-    border-bottom: 3px solid transparent;
-}
-
-.games-tabs button[aria-selected="true"] {
+.games-tabs .egg-button[aria-selected="true"] {
+    background: #f3ead8;
     color: var(--primary);
-    border-bottom-color: var(--primary);
+    border-color: #f3ead8;
+    font-weight: 600;
+}
+
+/* Le cadre « papier » contient le jeu : retour à l'encre sombre et à l'alignement à gauche */
+.games-frame {
+    padding: 1.1rem .9rem 1.25rem;
+    color: var(--on-surface);
+    text-align: left;
 }
 
 .games-intro {
@@ -60,14 +52,12 @@
 .games-btn--ghost {
     background: transparent;
     color: var(--primary);
-    border: 1px solid var(--outline-variant);
+    border: 1px solid var(--outline);
 }
 
 .games-footer {
-    margin-top: 2.5rem;
-    text-align: center;
-    font-size: .8rem;
-    color: var(--outline);
+    font-size: .85rem;
+    opacity: .75;
 }
 
 /* --- Bingo -------------------------------------------------------------- */
