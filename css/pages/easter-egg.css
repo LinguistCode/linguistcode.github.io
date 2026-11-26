@@ -5,8 +5,9 @@
  */
 
 .egg-frame {
-    /* Le canvas (ratio 2,5:1) tient toujours dans la hauteur de l'écran */
-    max-width: calc((100vh - 1rem) * 2.5);
+    /* Le canvas tient toujours dans la hauteur de l'écran.
+       --egg-ratio est fixé par le script : 2,5 (ordinateur, paysage) ou 1,2 (téléphone en portrait) */
+    max-width: calc((100vh - 1rem) * var(--egg-ratio, 2.5));
 }
 
 .egg-canvas {
@@ -41,17 +42,6 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
-.egg-portrait-hint {
-    display: none;
-    font-size: 0.8rem;
-    opacity: 0.7;
-}
-
-@media (max-width: 640px) and (orientation: portrait) {
-    .egg-portrait-hint {
-        display: block;
-    }
-}
 
 /* Annexe F : formulaire du mot de passe (js/components/secret-link.js) */
 .egg-secret {
@@ -137,6 +127,18 @@
 @keyframes egg-shake {
     20%, 60% { transform: translateX(-6px); }
     40%, 80% { transform: translateX(6px); }
+}
+
+/* Téléphone en portrait : le jeu prend presque toute la largeur de l'écran */
+@media (max-width: 699px) {
+    .egg-main {
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
+
+    .egg-frame {
+        padding: 0.25rem;
+    }
 }
 
 /* Téléphone en paysage : on réduit l'en-tête pour garder le jeu à l'écran */

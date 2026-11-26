@@ -18,8 +18,16 @@
 import { initSecretLink } from "../components/secret-link.js";
 
 // ---------- Réglages ----------
-const W = 600;                // largeur logique du canvas
-const H = 240;                // hauteur logique
+// Dimensions logiques : deux mises en page (voir configure())
+//   ordinateur / téléphone en paysage : 600 × 240 (2,5:1)
+//   téléphone en portrait : 360 × 300 (1,2:1), avec une bande de 60 px en haut pour le score,
+//   et un monde « resserré » horizontalement (K = 0,7) ; les mots, plus petits, gardent
+//   à peu près la même marge de saut que sur ordinateur
+let W = 600;                  // largeur logique du canvas
+let H = 240;                  // hauteur logique
+let TOP = 0;                  // décalage vertical du monde (bande du score sur mobile)
+let K = 1;                    // échelle horizontale du monde (vitesses, écarts, distances)
+let WORD_SIZE = 15;           // taille du texte des mots-obstacles
 const GROUND = 204;           // ordonnée du sol
 const GRAVITY = 2400;         // px/s²
 const JUMP_V = -760;          // vitesse initiale du saut
@@ -167,7 +175,7 @@ const PX = 2;
 const PLAYER_W = 14 * PX;
 const STAND_H = (SPRITE_BODY.length + 3) * PX;
 const DUCK_H = SPRITE_DUCK.length * PX;
-const PLAYER_X = 70;
+let PLAYER_X = 70;            // position du doctorant (plus à gauche sur mobile)
 
 // ---------- Canvas ----------
 const canvas = document.getElementById('egg-canvas');
@@ -175,6 +183,21 @@ const ctx = canvas.getContext('2d');
 const soundButton = document.getElementById('egg-sound');
 const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 let scale = 1;
+
+const PORTRAIT_PHONE = window.matchMedia('(max-width: 699px)');
+function configure() {
+    const phone = PORTRAIT_PHONE.matches;
+    W = phone ? 360 : 600;
+    H = phone ? 300 : 240;
+    TOP = phone ? 60 : 0;
+    K = phone ? 0.7 : 1;
+    WORD_SIZE = phone ? 11 : 15;
+    PLAYER_X = phone ? 44 : 70;
+    canvas.style.aspectRatio = `${W} / ${H}`;
+    document.documentElement.style.setProperty('--egg-ratio', String(W / H));
+}
+configure();
+const floorH = () => H - TOP - GROUND;
 
 function resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -273,18 +296,20 @@ function seeded(seed) {
     };
 }
 
-// ---------- Décor : bibliothèque (motif répété de largeur W) ----------
-const SHELF_ROWS = [60, 112, 164];
+// ---------- Décor : bibliothèque (motif répété de largeur TILE) ----------
+// L'étagère à y = 8 n'est visible que sur mobile (bande du haut)
+const TILE = 600;
+const SHELF_ROWS = [8, 60, 112, 164];
 const BOOK_COLORS = ['#7b2d26', '#2f4f4f', '#5a4a7a', '#8a6d2f', '#3b5a3b', '#6b3d2e', '#405a75', '#7a5c45'];
 const books = [];
 (function buildShelves() {
     const r = seeded(42);
     for (const shelfY of SHELF_ROWS) {
         let x = 0;
-        while (x < W) {
+        while (x < TILE) {
             const w = 6 + Math.floor(r() * 7);
             const h = 24 + Math.floor(r() * 16);
-            books.push({ x, y: shelfY - h, w, h, color: BOOK_COLORS[Math.floor(r() * BOOK_COLORS.length)] });
+            books.push({ x, y: shelfY - h, w, h, shelfY, color: BOOK_COLORS[Math.floor(r() * BOOK_COLORS.length)] });
             x += w + (r() < 0.12 ? 8 + Math.floor(r() * 14) : 1);
         }
     }
@@ -314,9 +339,9 @@ function reset() {
     items = [];
     particles = [];
     floaters = [];
-    speed = START_SPEED;
+    speed = START_SPEED * K;
     distance = 0;
-    untilNext = 380;
+    untilNext = 380 * K;
     effects = { coffee: 0, funding: 0, admin: 0 };
     shield = false;
     grace = 0;
@@ -330,8 +355,8 @@ function reset() {
     speechStart = speeches.length ? Math.floor(Math.random() * speeches.length) : 0;
 }
 
-const ll = () => distance / PX_PER_LL;
-const speechesRead = () => Math.floor(distance / PX_PER_SPEECH);
+const ll = () => distance / (PX_PER_LL * K);
+const speechesRead = () => Math.floor(distance / (PX_PER_SPEECH * K));
 const currentSpeech = () => (speeches.length ? speeches[(speechStart + speechesRead()) % speeches.length] : null);
 
 // Index du corpus : facultatif (le jeu fonctionne sans, par ex. en local sans serveur)
@@ -377,8 +402,8 @@ function currentSignificance(value = ll()) {
 
 // ---------- Création des obstacles ----------
 function wordWidth(word) {
-    ctx.font = '800 15px Manrope, sans-serif';
-    return Math.ceil(ctx.measureText(word).width) + 14;
+    ctx.font = `800 ${WORD_SIZE}px Manrope, sans-serif`;
+    return Math.ceil(ctx.measureText(word).width) + (K < 1 ? 10 : 14);
 }
 
 function makeWord(x, lines) {
@@ -394,14 +419,14 @@ function addItem(x, y) {
 function spawn() {
     const level = ll();
     const x0 = W + 10;
-    const minGap = Math.max(250, speed * 0.85);
+    const minGap = Math.max(250 * K, speed * 0.85);
     const r = Math.random();
     let width;               // largeur occupée par ce motif
     let extra = 0;           // marge supplémentaire après ce motif
 
     if (level > 1.5 && r < 0.15) {
         // Plateforme « shell noun », souvent avec un mot dessous et un bonus dessus
-        const w = Math.round(rand(160, 230));
+        const w = Math.round(rand(160, 230) * K);
         const p = { x: x0, y: PLATFORM_Y, w, h: 14, label: pick(SHELL_NOUNS) };
         platforms.push(p);
         if (Math.random() < 0.65) {
@@ -411,30 +436,42 @@ function spawn() {
         }
         if (Math.random() < 0.6) addItem(x0 + w / 2 - 9, PLATFORM_Y - 34);
         width = w;
-        extra = 40;
+        extra = 40 * K;
     } else if (level > 2 && r < 0.28) {
         // DEADLINE suspendue : on ne peut que passer dessous, accroupi
         obstacles.push({ kind: 'deadline', x: x0, y: GROUND - 52, w: 112, h: 32, label: 'DEADLINE' });
         width = 112;
-        extra = 60;
+        extra = 60 * K;
     } else if (level > 6.63 && r < 0.42) {
-        // Reviewer 2 vole à hauteur de tête : on passe dessous… à condition de ne pas sauter
-        obstacles.push({
-            kind: 'reviewer', x: x0, y: GROUND - STAND_H - 34, w: 92, h: 26,
-            phase: Math.random() * Math.PI * 2, label: 'Reviewer 2',
-        });
+        const phase = Math.random() * Math.PI * 2;
+        if (level > 10.83 && Math.random() < 0.4) {
+            // Vol en rase-mottes : Reviewer 2 passe à hauteur de poitrine, et Reviewer 3
+            // (qui est d'accord avec Reviewer 2) bloque le saut juste au-dessus : il faut s'accroupir
+            obstacles.push({ kind: 'reviewer', x: x0, y: GROUND - 46, w: 92, h: 26, phase, label: 'Reviewer 2' });
+            obstacles.push({ kind: 'reviewer', x: x0, y: GROUND - 100, w: 92, h: 26, phase: phase + 1.5, label: 'Reviewer 3' });
+            extra = 160 * K;
+        } else {
+            // Vol haut : on passe dessous en courant… à condition de ne pas sauter
+            obstacles.push({ kind: 'reviewer', x: x0, y: GROUND - STAND_H - 34, w: 92, h: 26, phase, label: 'Reviewer 2' });
+            extra = 140 * K;
+        }
         width = 92;
-        extra = 140;
     } else {
         const stacked = level > 3.84 && Math.random() < 0.3;
         const useLong = level > 10.83 && Math.random() < 0.15;
-        const lines = useLong ? [pick(LONG_WORDS)] : stacked ? [pick(WORDS), pick(WORDS)] : [pick(WORDS)];
+        let lines = useLong ? [pick(LONG_WORDS)] : stacked ? [pick(WORDS), pick(WORDS)] : [pick(WORDS)];
+        // Garde-fou : le mot doit pouvoir être franchi d'un saut complet à la vitesse actuelle
+        const clearable = speed * (lines.length > 1 ? 0.42 : 0.5) - (PLAYER_W - 10);
+        if (Math.max(...lines.map(wordWidth)) > clearable) {
+            const fitting = WORDS.filter(w => wordWidth(w) <= clearable);
+            lines = [fitting.length ? pick(fitting) : 'FEAR'];
+        }
         const word = makeWord(x0, lines);
         obstacles.push(word);
         width = word.w;
     }
 
-    const gap = rand(minGap, minGap + 320) + width + extra;
+    const gap = rand(minGap, minGap + 320 * K) + width + extra;
 
     // Un bonus de temps en temps, au milieu de l'intervalle (en hauteur ou au sol)
     if (Math.random() < 0.22) {
@@ -528,6 +565,13 @@ document.addEventListener('visibilitychange', () => {
     if (document.hidden && state === 'playing') state = 'paused';
 });
 window.addEventListener('resize', resize);
+// Passage portrait ⇄ paysage sur téléphone : nouvelle mise en page, la partie repart de zéro
+PORTRAIT_PHONE.addEventListener('change', () => {
+    configure();
+    reset();
+    state = 'ready';
+    resize();
+});
 
 // ---------- Mise à jour ----------
 function stimulusOf(ob) {
@@ -561,7 +605,7 @@ function die(obstacle) {
 function knock(ob, label) {
     Object.assign(ob, { knocked: true, vx: speed * 0.6, vy: -600, rot: 0, spin: rand(-8, 8) });
     floaters.push({ x: ob.x, y: ob.y - 6, text: label, life: 1, color: C.primary });
-    distance += PX_PER_LL; // +1 LL
+    distance += PX_PER_LL * K; // +1 LL
 }
 
 function applyItem(item) {
@@ -626,7 +670,7 @@ function updatePlayer(dt) {
         player.onGround = false;
         player.support = null;
     }
-    player.runTime += dt * speed / START_SPEED;
+    player.runTime += dt * speed / (START_SPEED * K);
 }
 
 function update(realDt) {
@@ -642,7 +686,7 @@ function update(realDt) {
     grace = Math.max(0, grace - realDt);
     const dt = realDt * worldScale();
 
-    speed = Math.min(MAX_SPEED, START_SPEED + distance * ACCEL);
+    speed = K * Math.min(MAX_SPEED, START_SPEED + (distance / K) * ACCEL);
     const dx = speed * dt;
     distance += dx;
     bgOffset += dx * 0.25;
@@ -671,7 +715,7 @@ function update(realDt) {
         ob.x -= dx;
         if (ob.kind === 'reviewer') {
             ob.phase += dt * 10;
-            ob.x -= 40 * dt; // Reviewer 2 est toujours un peu pressé
+            ob.x -= 40 * K * dt; // Reviewer 2 est toujours un peu pressé
         }
         const box = { x: ob.x + 2, y: ob.y + 2, w: ob.w - 4, h: ob.h - 4 };
         if (!overlaps(hitbox, box)) continue;
@@ -770,23 +814,24 @@ function rotated(ob, drawFn) {
 }
 
 function drawBackground() {
-    rect(0, 0, W, GROUND, C.wall);
-    const off = bgOffset % W;
+    rect(0, -TOP, W, GROUND + TOP, C.wall);
+    const off = bgOffset % TILE;
     ctx.globalAlpha = 0.45;
-    for (const tile of [0, W]) {
+    for (const tile of [0, TILE]) {
         for (const b of books) {
+            if (b.shelfY < 20 && TOP === 0) continue; // étagère du haut : mobile seulement
             const x = b.x - off + tile;
             if (x > W || x + b.w < 0) continue;
             rect(x, b.y, b.w, b.h, b.color);
             rect(x + 1, b.y + 4, b.w - 2, 2, 'rgba(255,255,255,0.35)');
         }
     }
-    for (const shelfY of SHELF_ROWS) rect(0, shelfY, W, 4, C.shelf);
+    for (const shelfY of SHELF_ROWS) if (shelfY > 20 || TOP > 0) rect(0, shelfY, W, 4, C.shelf);
     ctx.globalAlpha = 1;
 
     // Lampes suspendues (défilent avec les étagères), allumées la nuit
     const night = darkness();
-    if (night > 0) rect(0, 0, W, GROUND, `rgba(12,18,48,${0.55 * night})`);
+    if (night > 0) rect(0, -TOP, W, GROUND + TOP, `rgba(12,18,48,${0.55 * night})`);
     const lampOff = (bgOffset % 200);
     for (let lx = 100 - lampOff; lx < W + 200; lx += 200) {
         if (night > 0) {
@@ -805,7 +850,7 @@ function drawBackground() {
             ctx.fill();
             ctx.restore();
         }
-        rect(lx - 1, 0, 2, 24, C.ink);
+        rect(lx - 1, -TOP, 2, 24 + TOP, C.ink);
         ctx.fillStyle = C.primary;
         ctx.beginPath();
         ctx.moveTo(lx - 5, 24);
@@ -818,22 +863,22 @@ function drawBackground() {
     }
 
     // Teinte légère selon l'effet de temps en cours
-    if (state === 'playing' && effects.funding > 0) rect(0, 0, W, GROUND, 'rgba(64,90,160,0.10)');
-    if (state === 'playing' && effects.admin > 0) rect(0, 0, W, GROUND, 'rgba(186,26,26,0.08)');
+    if (state === 'playing' && effects.funding > 0) rect(0, -TOP, W, GROUND + TOP, 'rgba(64,90,160,0.10)');
+    if (state === 'playing' && effects.admin > 0) rect(0, -TOP, W, GROUND + TOP, 'rgba(186,26,26,0.08)');
 
     // Parquet
-    rect(0, GROUND, W, H - GROUND, C.floor);
+    rect(0, GROUND, W, floorH(), C.floor);
     rect(0, GROUND, W, 3, C.floorDark);
     const plank = 48;
     const fo = floorOffset % plank;
     for (let x = -fo; x < W; x += plank) rect(x, GROUND + 3, 2, 15, C.floorDark);
-    for (let x = -((floorOffset + 24) % plank); x < W; x += plank) rect(x, GROUND + 19, 2, H - GROUND, C.floorDark);
+    for (let x = -((floorOffset + 24) % plank); x < W; x += plank) rect(x, GROUND + 19, 2, floorH(), C.floorDark);
     rect(0, GROUND + 18, W, 1, C.floorDark);
-    if (night > 0) rect(0, GROUND, W, H - GROUND, `rgba(12,18,48,${0.35 * night})`);
+    if (night > 0) rect(0, GROUND, W, floorH(), `rgba(12,18,48,${0.35 * night})`);
 
     // Au toucher : rappel discret de la zone d'accroupissement
     if (coarsePointer && state === 'playing') {
-        rect(0, GROUND + 3, W * DUCK_ZONE, H - GROUND - 3, 'rgba(2,65,39,0.08)');
+        rect(0, GROUND + 3, W * DUCK_ZONE, floorH() - 3, 'rgba(2,65,39,0.08)');
         text('hold here ▼ to duck', W * DUCK_ZONE / 2, GROUND + 28, { size: 10, weight: 800, color: 'rgba(2,65,39,0.45)', align: 'center' });
     }
 }
@@ -935,7 +980,7 @@ function drawWord(ob) {
         rect(ob.x, ob.y, ob.w, 3, '#d94a4a');
         rect(ob.x, ob.y + ob.h - 3, ob.w, 3, C.redDark);
         ob.lines.forEach((line, i) => {
-            text(line, ob.x + ob.w / 2, ob.y + 14 + i * 24, { size: 15, weight: 800, color: C.white, align: 'center' });
+            text(line, ob.x + ob.w / 2, ob.y + 14 + i * 24, { size: WORD_SIZE, weight: 800, color: C.white, align: 'center' });
         });
     });
 }
@@ -974,7 +1019,7 @@ function drawDeadline(ob) {
             ctx.lineWidth = 1.5;
             for (const sx of [ob.x + 12, ob.x + ob.w - 12]) {
                 ctx.beginPath();
-                ctx.moveTo(sx, 0);
+                ctx.moveTo(sx, -TOP);
                 ctx.lineTo(sx, ob.y);
                 ctx.stroke();
             }
@@ -997,7 +1042,7 @@ function drawPlatform(p) {
     rect(p.x, p.y, p.w, p.h, C.primary);
     rect(p.x, p.y, p.w, 2, '#29695b');
     text(p.label, p.x + p.w / 2, p.y + p.h / 2 + 1, {
-        size: 13, weight: 600, color: C.white, align: 'center', family: 'Newsreader, serif', style: 'italic',
+        size: K < 1 ? 12 : 13, weight: 600, color: C.white, align: 'center', family: 'Newsreader, serif', style: 'italic',
     });
 }
 
@@ -1104,6 +1149,10 @@ function drawHud() {
         ry += 15;
     }
 
+}
+
+// Textes flottants et annonces : dessinés dans le repère du monde
+function drawWorldTexts() {
     for (const f of floaters) {
         ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
         // Contour clair pour rester lisible la nuit
@@ -1120,13 +1169,19 @@ function drawHud() {
 
     if (toast) {
         ctx.globalAlpha = Math.min(1, toast.life * 2);
-        ctx.font = '800 14px Manrope, sans-serif';
+        // Police réduite si le message dépasse la largeur (mobile)
+        let size = 14;
+        ctx.font = `800 ${size}px Manrope, sans-serif`;
+        while (size > 9 && ctx.measureText(toast.text).width > W - 40) {
+            size -= 1;
+            ctx.font = `800 ${size}px Manrope, sans-serif`;
+        }
         const tw = ctx.measureText(toast.text).width + 28;
         ctx.fillStyle = C.primary;
         ctx.beginPath();
         ctx.roundRect(W / 2 - tw / 2, 50, tw, 28, 14);
         ctx.fill();
-        text(toast.text, W / 2, 64, { size: 14, weight: 800, color: C.white, align: 'center' });
+        text(toast.text, W / 2, 64, { size, weight: 800, color: C.white, align: 'center' });
         ctx.globalAlpha = 1;
     }
 }
@@ -1156,22 +1211,29 @@ function deathCorpusLine(maxWidth) {
 
 function drawOverlay() {
     if (state === 'ready') {
-        panel(120, 14, 360, 172);
-        text('Thesis or Terror', W / 2, 38, { size: 26, weight: 700, family: 'Newsreader, serif', color: C.primary, align: 'center' });
-        text('A THESIS IS A JOURNEY', W / 2, 60, { size: 11, weight: 800, color: '#5a5a5a', align: 'center' });
-        text('Jump over fear lexemes.', W / 2, 84, { size: 13, weight: 800, align: 'center' });
-        text(coarsePointer ? 'Hold the left edge to duck under deadlines.' : 'Hold ↓ to duck under deadlines.', W / 2, 104, { size: 12, align: 'center' });
-        text('Run on shell nouns. Dodge Reviewer 2.', W / 2, 120, { size: 12, align: 'center' });
-        text('Coffee, ethics approval & funding help. Forms don’t.', W / 2, 136, { size: 12, align: 'center' });
+        const oy = (H - 172) / 2 - 14;
+        const pw = Math.min(360, W - 12);
+        panel((W - pw) / 2, 14 + oy, pw, 172);
+        text('Thesis or Terror', W / 2, 38 + oy, { size: 26, weight: 700, family: 'Newsreader, serif', color: C.primary, align: 'center' });
+        text('A THESIS IS A JOURNEY', W / 2, 60 + oy, { size: 11, weight: 800, color: '#5a5a5a', align: 'center' });
+        text('Jump over fear lexemes.', W / 2, 84 + oy, { size: 13, weight: 800, align: 'center' });
+        text(coarsePointer ? 'Hold the left edge to duck under deadlines.' : 'Hold ↓ to duck under deadlines.', W / 2, 104 + oy, { size: 12, align: 'center' });
+        text('Run on shell nouns. Dodge Reviewer 2.', W / 2, 120 + oy, { size: 12, align: 'center' });
+        text('Coffee, ethics approval & funding help. Forms don’t.', W / 2, 136 + oy, { size: 12, align: 'center' });
         if (Math.floor(time * 2) % 2 === 0) {
-            text(coarsePointer ? 'Tap to start' : 'Space, ↑ or click to start', W / 2, 164, { size: 13, weight: 800, color: C.red, align: 'center' });
+            text(coarsePointer ? 'Tap to start' : 'Space, ↑ or click to start', W / 2, 164 + oy, { size: 13, weight: 800, color: C.red, align: 'center' });
         }
     } else if (state === 'paused') {
-        panel(220, 70, 160, 50);
-        text('Paused', W / 2, 95, { size: 20, weight: 700, family: 'Newsreader, serif', color: C.primary, align: 'center' });
+        panel((W - 160) / 2, (H - 50) / 2, 160, 50);
+        text('Paused', W / 2, H / 2, { size: 20, weight: 700, family: 'Newsreader, serif', color: C.primary, align: 'center' });
     } else if (state === 'over' && deathInfo) {
-        const L = 190, R = 568, MID = (L + R) / 2;
-        panel(166, 6, 426, 228);
+        const PW = Math.min(426, W - 12);
+        const margin = W < 500 ? 14 : 24;
+        const L = (W - PW) / 2 + margin, R = (W + PW) / 2 - margin, MID = W / 2;
+        const oy = (H - 228) / 2 - 6;   // décalage vertical pour centrer le panneau
+        panel((W - PW) / 2, 6 + oy, PW, 228);
+        ctx.save();
+        ctx.translate(0, oy);
         text('Struck with terror!', MID, 28, { size: 24, weight: 700, family: 'Newsreader, serif', color: C.red, align: 'center' });
         // Annotation façon FrameNet
         text('Frame: Fear', L, 52, { size: 12, weight: 800, color: C.primary });
@@ -1212,6 +1274,7 @@ function drawOverlay() {
         if (performance.now() - overSince > 600 && Math.floor(time * 2) % 2 === 0) {
             text(coarsePointer ? 'Tap to resubmit' : 'Space or tap to resubmit', MID, 218, { size: 13, weight: 800, color: C.red, align: 'center' });
         }
+        ctx.restore();
     }
 }
 
@@ -1241,6 +1304,8 @@ function wrapText(str, maxWidth, font) {
 function draw() {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    ctx.translate(0, TOP);
     drawBackground();
     for (const p of platforms) drawPlatform(p);
     for (const item of items) drawItem(item);
@@ -1255,6 +1320,8 @@ function draw() {
     }
     ctx.globalAlpha = 1;
     drawPlayer();
+    drawWorldTexts();
+    ctx.restore();
     drawHud();
     drawOverlay();
 }
