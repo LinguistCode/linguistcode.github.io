@@ -1,0 +1,780 @@
+/* pages/resume.css
+ * Curriculum vitæ (resume.html) : chiffres clés, frises datées, listes de cours,
+ * références, cartes médias, compétences.
+ * Couleurs : variables de la palette du site (css/tailwind.css).
+ */
+
+/* ============ EN-TÊTE ============ */
+.cv-hero {
+    margin-bottom: 5rem;
+}
+
+.cv-identity {
+    font-family: 'Newsreader', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--on-surface);
+}
+
+.cv-status {
+    margin-top: 0.25rem;
+    color: var(--on-surface-variant);
+    line-height: 1.6;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.cv-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: var(--on-surface);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cv-action .material-symbols-outlined {
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.cv-action:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Chiffres clés (même esprit que les tuiles de la page Recherche) */
+.cv-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.cv-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--secondary-fixed);
+    color: var(--primary);
+    text-align: center;
+}
+
+.cv-stat--dark {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.cv-stat-value {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 2.75rem;
+    line-height: 1;
+}
+
+.cv-stat-label {
+    margin-top: 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+/* ============ SOMMAIRE (collé sous l'en-tête fixe du site, h-20 = 5rem) ============ */
+.cv-toc {
+    position: sticky;
+    top: 5.5rem;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: -2rem 0 4rem;
+    padding: 0.5rem;
+    border: 1px solid var(--surface-container-highest);
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, var(--surface-container-lowest) 92%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.25);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.cv-toc::-webkit-scrollbar {
+    display: none;
+}
+
+.cv-toc-label {
+    flex-shrink: 0;
+    padding: 0 0.75rem 0 0.5rem;
+    border-right: 1px solid var(--outline-variant);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--outline);
+}
+
+.cv-toc a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cv-toc a .material-symbols-outlined {
+    font-size: 1.1rem;
+    overflow: hidden;
+    width: 1.1rem;
+}
+
+.cv-toc a:hover {
+    background-color: var(--secondary-container);
+    color: var(--primary);
+}
+
+.cv-toc a.is-active {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.cv-toc a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ============ SECTIONS ============ */
+.cv-section {
+    margin-bottom: 6rem;
+    scroll-margin-top: 10.5rem; /* sous l'en-tête fixe du site + le sommaire */
+}
+
+.cv-section-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.cv-section-title h2 {
+    min-width: 0;
+    hyphens: auto;
+}
+
+.cv-section-icon {
+    flex-shrink: 0;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background-color: var(--secondary-container);
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+.cv-intro {
+    max-width: 48rem;
+    margin: -1rem 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--on-surface-variant);
+    line-height: 1.6;
+}
+
+.cv-intro a,
+.cv-refs a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.cv-subhead {
+    font-family: 'Newsreader', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--primary);
+    margin: 2.5rem 0 1.25rem;
+}
+
+/* ============ FRISE : un trait vertical, une pastille par entrée ============ */
+.cv-timeline {
+    position: relative;
+}
+
+.cv-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 1px;
+    background-color: var(--outline-variant);
+}
+
+/* Entrée datée : date | contenu | badges */
+.cv-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    gap: 0 2rem;
+    padding: 1.25rem 1rem 1.25rem 2.25rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.cv-entry::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.6rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 999px;
+    border: 2px solid var(--primary);
+    background-color: var(--surface);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cv-entry:hover {
+    background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+.cv-entry:hover::before {
+    background-color: var(--primary);
+    transform: scale(1.15);
+}
+
+.cv-date {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary);
+    padding-top: 0.35rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cv-body {
+    min-width: 0;
+}
+
+.cv-body h3 {
+    font-family: 'Newsreader', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--on-surface);
+    transition: color 0.2s ease;
+}
+
+.cv-entry:hover .cv-body h3 {
+    color: var(--primary);
+}
+
+.cv-place {
+    margin-top: 0.2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--on-surface-variant);
+}
+
+.cv-desc {
+    margin-top: 0.6rem;
+    max-width: 48rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--on-surface-variant);
+}
+
+/* Sous-parties (M1 / M2) */
+.cv-sub {
+    margin-top: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--outline-variant);
+}
+
+.cv-sub h4 {
+    font-size: 1.05rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+}
+
+.cv-sub .cv-desc {
+    margin-top: 0.15rem;
+}
+
+/* Badges */
+.cv-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    padding-top: 0.35rem;
+}
+
+.cv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
+    border-radius: 999px;
+    background-color: var(--surface-container-high);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    white-space: nowrap;
+}
+
+.cv-badge .material-symbols-outlined {
+    font-size: 0.9rem;
+}
+
+.cv-badge--rank {
+    background-color: var(--secondary-container);
+    color: var(--primary);
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+}
+
+.cv-badge sup {
+    letter-spacing: 0;
+}
+
+.cv-badge--muted {
+    background-color: transparent;
+}
+
+/* ============ LISTE DES COURS (remplie par js/pages/resume.js) ============ */
+.cv-courses {
+    margin-top: 0.9rem;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.cv-courses li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+}
+
+.cv-code {
+    justify-self: start;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--surface-container-high);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+/* ============ PASTILLES (domaines, compétences) ============ */
+.cv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.cv-chips li {
+    padding: 0.25rem 0.75rem;
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container, var(--primary));
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.cv-chips small {
+    opacity: 0.7;
+    margin-left: 0.25rem;
+}
+
+.cv-chips--intro {
+    margin-bottom: 1rem;
+}
+
+/* ============ PUBLICATIONS ET COMMUNICATIONS ============ */
+.cv-refs {
+    display: grid;
+    gap: 0.25rem;
+    max-width: 62rem;
+}
+
+.cv-refs li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 2rem;
+    padding: 0.6rem 0.75rem;
+    border-left: 2px solid var(--surface-container-highest);
+    font-size: 0.925rem;
+    line-height: 1.55;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cv-refs li:hover {
+    border-left-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+.cv-refs .cv-date {
+    padding-top: 0.1rem;
+}
+
+.cv-venue {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--on-surface-variant);
+}
+
+/* ============ ANIMATION DE LA RECHERCHE : une couleur par rubrique ============ */
+/* --cat : couleur du texte, des pastilles et des badges ; --cat-bg : fond clair.
+   Vert = organisation, terre cuite = éditorial, ocre = encadrement. */
+.cv-cat--orga {
+    --cat: var(--primary);
+    --cat-bg: var(--secondary-container);
+}
+
+.cv-cat--edit {
+    --cat: var(--on-tertiary-fixed-variant);
+    --cat-bg: var(--tertiary-fixed);
+}
+
+.cv-cat--encadrement {
+    --cat: #7a4f0e;
+    --cat-bg: #f8e4ca;
+}
+
+.cv-cat + .cv-cat {
+    margin-top: 2.75rem;
+}
+
+.cv-cat-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    border-left: 3px solid var(--cat);
+    background: linear-gradient(to right, var(--cat-bg), transparent 70%);
+    font-family: 'Newsreader', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--cat);
+}
+
+.cv-cat-icon {
+    flex-shrink: 0;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background-color: var(--cat);
+    color: var(--cat-bg);
+    font-size: 1.1rem;
+    font-style: normal;
+}
+
+.cv-cat .cv-timeline::before {
+    background-color: color-mix(in srgb, var(--cat) 35%, transparent);
+}
+
+.cv-cat .cv-entry::before {
+    border-color: var(--cat);
+}
+
+.cv-cat .cv-entry:hover {
+    background-color: color-mix(in srgb, var(--cat-bg) 45%, transparent);
+}
+
+.cv-cat .cv-entry:hover::before {
+    background-color: var(--cat);
+}
+
+.cv-cat .cv-entry:hover .cv-body h3 {
+    color: var(--cat);
+}
+
+.cv-badge--cat {
+    background-color: var(--cat-bg);
+    border-color: transparent;
+    color: var(--cat);
+}
+
+.cv-badge--outline {
+    background-color: transparent;
+    border-color: var(--cat);
+}
+
+/* ============ DIFFUSION : CARTES MÉDIAS ============ */
+.cv-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.25rem;
+}
+
+.cv-media {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 1.1rem;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid var(--surface-container-highest);
+    border-top: 3px solid var(--primary);
+    border-radius: 0.5rem;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cv-media:hover {
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+.cv-media-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.cv-media-icon {
+    flex-shrink: 0;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background-color: var(--secondary-container);
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+.cv-media-kind {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--outline);
+}
+
+.cv-media-outlet {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary-container);
+}
+
+.cv-media h4 {
+    margin-top: 0.35rem;
+    font-family: 'Newsreader', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--on-surface);
+}
+
+.cv-media-date {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--on-surface-variant);
+}
+
+.cv-media-link {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    transition: gap 0.2s ease;
+}
+
+.cv-media-link .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+.cv-media-link:hover {
+    gap: 0.6rem;
+}
+
+/* Ressources en ligne */
+.cv-resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cv-resources a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--surface-container-highest);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: var(--on-surface);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cv-resources .material-symbols-outlined {
+    font-size: 1.15rem;
+    color: var(--primary);
+}
+
+.cv-resources a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ============ COMPÉTENCES ============ */
+.cv-skills {
+    display: grid;
+    gap: 1rem;
+    max-width: 62rem;
+}
+
+.cv-skills > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 0 0 1rem 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 35%, transparent);
+}
+
+.cv-skills dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--secondary);
+}
+
+/* ============ PETITS ÉCRANS ============ */
+@media (max-width: 768px) {
+    .cv-toc {
+        top: 5rem;
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+        /* fondu sur les bords : indique que le sommaire défile latéralement */
+        mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    }
+
+    .cv-toc-label {
+        display: none;
+    }
+
+    .cv-section-title h2 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+    }
+
+    .cv-section-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 1.15rem;
+    }
+
+    .cv-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cv-entry {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+        padding-right: 0.5rem;
+    }
+
+    .cv-entry::before {
+        top: 1.35rem;
+    }
+
+    .cv-badges {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        order: -1;
+    }
+
+    .cv-date {
+        padding-top: 0;
+    }
+
+    .cv-courses li,
+    .cv-refs li,
+    .cv-skills > div {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+    }
+}
+
+/* ============ IMPRESSION ============ */
+@media print {
+    #header-placeholder,
+    #footer-placeholder,
+    .cv-actions,
+    .cv-toc,
+    .cv-media-link {
+        display: none;
+    }
+
+    main {
+        padding-top: 0 !important;
+    }
+
+    .cv-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .cv-entry,
+    .cv-refs li,
+    .cv-media {
+        break-inside: avoid;
+    }
+
+    .cv-stat,
+    .cv-stat--dark {
+        background: none;
+        color: var(--primary);
+        border: 1px solid var(--outline-variant);
+    }
+
+    .cv-entry:hover,
+    .cv-media:hover {
+        background: none;
+        box-shadow: none;
+        transform: none;
+    }
+}

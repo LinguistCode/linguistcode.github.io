@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aurélien Amet | Curriculum vitæ</title>
+    <link rel="icon" type="image/png" href="src/favicon.png" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/pages/resume.css" rel="stylesheet" />
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+
+    <div id="header-placeholder"></div>
+
+    <main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+
+        <!-- ================= EN-TÊTE ================= -->
+        <header class="cv-hero">
+            <h1 class="font-headline text-5xl md:text-7xl italic text-primary leading-tight mb-6">Curriculum vitæ</h1>
+            <p class="cv-identity">Aurélien Amet</p>
+            <p class="cv-status">
+                Docteur en linguistique anglaise — Professeur Agrégé d'Anglais <br>
+                ATER, Université Sorbonne Nouvelle            </p>
+            <div class="cv-actions">
+                <a href="src/cv.pdf" target="_blank" class="cv-action">
+                    <span class="material-symbols-outlined" aria-hidden="true">download</span> Version PDF
+                </a>
+                <a href="https://cv.hal.science/aurelien-amet" target="_blank" rel="noopener" class="cv-action">
+                    <span class="material-symbols-outlined" aria-hidden="true">article</span> Profil HAL
+                </a>
+                <button type="button" data-copy-email class="cv-action">
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span> Copier l'e-mail
+                </button>
+            </div>
+
+            <!-- Chiffres clés : recalculés par js/pages/resume.js (data-count) ;
+                 les valeurs écrites ici ne servent que si le script ne se charge pas. -->
+            <ul class="cv-stats" aria-label="Chiffres clés">
+                <li class="cv-stat cv-stat--dark">
+                    <span class="cv-stat-value" data-count="courses">10</span>
+                    <span class="cv-stat-label">cours enseignés</span>
+                </li>
+                <li class="cv-stat">
+                    <span class="cv-stat-value" data-count="#communications-list > li">13</span>
+                    <span class="cv-stat-label">communications</span>
+                </li>
+                <li class="cv-stat cv-stat--dark">
+                    <span class="cv-stat-value" data-count="#publications-list > li">1</span>
+                    <span class="cv-stat-label" data-plural="publications">publication</span>
+                </li>
+                <li class="cv-stat">
+                    <span class="cv-stat-value" data-count="#media-list > li">5</span>
+                    <span class="cv-stat-label">interventions médiatiques</span>
+                </li>
+            </ul>
+
+        </header>
+
+        <!-- Sommaire : collé sous l'en-tête du site au défilement ;
+             la section visible est signalée par js/pages/resume.js (classe is-active). -->
+        <nav class="cv-toc" aria-label="Sommaire du CV">
+            <span class="cv-toc-label">Sommaire</span>
+            <a href="#formation"><span class="material-symbols-outlined" aria-hidden="true">school</span>Formation</a>
+            <a href="#enseignement"><span class="material-symbols-outlined" aria-hidden="true">co_present</span>Enseignement</a>
+            <a href="#recherche"><span class="material-symbols-outlined" aria-hidden="true">lab_research</span>Recherche</a>
+            <a href="#animation"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Animation</a>
+            <a href="#diffusion"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Diffusion</a>
+            <a href="#responsabilites"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Responsabilités</a>
+            <a href="#competences"><span class="material-symbols-outlined" aria-hidden="true">construction</span>Compétences</a>
+        </nav>
+
+        <!-- ================= 1. FORMATION ================= -->
+        <section id="formation" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">school</span>
+                <h2 class="font-headline text-3xl italic text-primary">Formation, concours et diplômes</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+
+            <div class="cv-timeline">
+                <article class="cv-entry">
+                    <p class="cv-date">2022 — 2026</p>
+                    <div class="cv-body">
+                        <h3>Doctorat en linguistique anglaise</h3>
+                        <p class="cv-place">Sorbonne Université — ED 433 Concepts et Langages — CELISO (UR 7332)</p>
+                        <p class="cv-desc">
+                            <div class="cv-sub">
+                            <em>La communication de la peur en politique&nbsp;: une analyse de la transmission et du
+                                fonctionnement de la peur dans le discours présidentiel américain au XXI<sup>e</sup>
+                                siècle.</em><br />
+                            Direction&nbsp;: Pr. Elise Mignot; <br>Soutenance&nbsp;: 27/11/2026; <br>Jury composé de&nbsp;: Monique De Mattia-Viviès (rapporteure), T. Herman (rapporteur), Elise Mignot (directrice de thèse), Julie Neveux (examinatrice), Sandrine Sorlin (présidente).
+                        </p></div>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">school</span>Diplôme</span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2022</p>
+                    <div class="cv-body">
+                        <h3>Agrégation externe d'anglais — option C (linguistique)</h3>
+                        <p class="cv-place">Préparation&nbsp;: Sorbonne Université, UFR d'études anglophones</p>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Concours</span>
+                        <span class="cv-badge cv-badge--rank">Rang&nbsp;: 33<sup>e</sup></span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2022</p>
+                    <div class="cv-body">
+                        <h3>Contrat doctoral</h3>
+                        <p class="cv-place">Sorbonne Université — ED 433 Concepts et Langages</p>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Concours</span>
+                        <span class="cv-badge cv-badge--rank">Rang&nbsp;: 1<sup>er</sup></span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2020 — 2022</p>
+                    <div class="cv-body">
+                        <h3>Master 2 — Préparation à l'agrégation externe d'anglais, option C</h3>
+                        <p class="cv-place">Sorbonne Université, UFR d'études anglophones</p>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">school</span>Diplôme</span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2018 — 2020</p>
+                    <div class="cv-body">
+                        <h3>Master Recherche en études anglophones</h3>
+                        <p class="cv-place">Sorbonne Université, UFR d'études anglophones</p>
+                        <div class="cv-sub">
+                            <h4>Master 2</h4>
+                            <p class="cv-desc">Mémoire&nbsp;: <em>The Language of Fear in Horrific Literature.</em>, sous la direction de Julie Neveux.</p>
+                        </div>
+                        <div class="cv-sub">
+                            <h4>Master 1</h4>
+                            <p class="cv-desc">Mémoire&nbsp;: <em>The style of H.P. Lovecraft : The linguistic expression 
+of horror.</em>, sous la direction de Julie Neveux.</p>
+                        </div>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">school</span>Diplôme</span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2017 — 2018</p>
+                    <div class="cv-body">
+                        <h3>Licence LLCER Anglais</h3>
+                        <p class="cv-place">Sorbonne Université, UFR d'études anglophones</p>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge"><span class="material-symbols-outlined" aria-hidden="true">school</span>Diplôme</span>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2013 — 2017</p>
+                    <div class="cv-body">
+                        <h3>Licence Informatique (L1–L2) puis Licence LEA Anglais-Russe-Droit (L1–L2)</h3>
+                        <p class="cv-place">Université Nice Sophia Antipolis — Département LEA et Département Sciences
+                            fondamentales</p>
+                    </div>
+                    <div class="cv-badges">
+                        <span class="cv-badge cv-badge--muted">Non diplômant</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 2. ENSEIGNEMENT ================= -->
+        <!-- Les listes de cours sont remplies par js/pages/resume.js depuis js/data/courses.js
+             (même source que la page Enseignement) : data-courses = clé de allCourses. -->
+        <section id="enseignement" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">co_present</span>
+                <h2 class="font-headline text-3xl italic text-primary">Enseignement</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+            <p class="cv-intro">Volume horaire total&nbsp;: 576 h éq. TD. Détail des cours sur la page
+                <a href="teaching.html">Enseignement</a>.</p>
+
+            <div class="cv-timeline">
+                <article class="cv-entry">
+                    <p class="cv-date">2025 — 2027</p>
+                    <div class="cv-body">
+                        <h3>Attaché temporaire d'enseignement et de recherche (ATER)</h3>
+                        <p class="cv-place">Université Sorbonne Nouvelle, Paris 12e</p>
+                        <ul class="cv-courses" data-courses="sorbonne_nouvelle"></ul>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2025 — 2027</p>
+                    <div class="cv-body">
+                        <h3>Colleur d'anglais (CPGE)</h3>
+                        <p class="cv-place">Lycée Saint-Louis, Paris 5e</p>
+                        <ul class="cv-courses" data-courses="saint_louis"></ul>
+                    </div>
+                </article>
+
+                <article class="cv-entry">
+                    <p class="cv-date">2022 — 2025</p>
+                    <div class="cv-body">
+                        <h3>Doctorant contractuel avec mission d'enseignement</h3>
+                        <p class="cv-place">Sorbonne Université, UFR d'études anglophones, Paris 5e et 18e</p>
+                        <ul class="cv-courses" data-courses="sorbonne"></ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 3. RECHERCHE ================= -->
+        <section id="recherche" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">lab_research</span>
+                <h2 class="font-headline text-3xl italic text-primary">Recherche</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+            <p class="cv-intro">Présentation détaillée sur la page <a href="Research.html">Recherche</a>.</p>
+            <ul class="cv-chips cv-chips--intro" aria-label="Domaines de recherche">
+                <li>Analyse critique du discours</li>
+                <li>Linguistique de corpus</li>
+                <li>Pragmatique</li>
+                <li>Domaine nominal</li>
+                <li>Structure informationnelle</li>
+            </ul>
+
+            <h3 class="cv-subhead">Publication</h3>
+            <ol class="cv-refs" id="publications-list">
+                <li>
+                    <span class="cv-date">2024</span>
+                    <p>Amet, Aurélien. «&nbsp;Donald Trump et le discours de la peur&nbsp;: mise en scène d'une
+                        terrifiante immigration&nbsp;». <em>ELIS – Échanges de linguistique en Sorbonne</em>, n° 9,
+                        2024, p.&nbsp;60‑79.
+                        <a href="https://hal.sorbonne-universite.fr/CELISO/hal-04588030v1" target="_blank" rel="noopener">hal-04588030</a>
+                    </p>
+                </li>
+            </ol>
+
+            <h3 class="cv-subhead">Communications</h3>
+            <ol class="cv-refs" id="communications-list">
+                <li><span class="cv-date">2027/06 - à venir</span>
+                    <p>«&nbsp;L’architecture de la menace dans le discours politique&nbsp;: une révision du modèle de proxémisation
+de Cap.&nbsp;».
+                        <span class="cv-venue">66<sup>e</sup> Congrès de la SAES, atelier SSADA — Université de Bordeaux.</span></p>
+                </li>
+                <li><span class="cv-date">2026/06</span>
+                    <p>«&nbsp;L'émancipation sous tension&nbsp;: comment Donald Trump libère en divisant&nbsp;».
+                        <span class="cv-venue">65<sup>e</sup> Congrès de la SAES, atelier SSADA — Université de Poitiers.</span></p>
+                </li>
+                <li><span class="cv-date">2025/10</span>
+                    <p>«&nbsp;Communication(s) de la peur dans le discours présidentiel américain&nbsp;: approches
+                        interdisciplinaires&nbsp;».
+                        <span class="cv-venue">Séminaire du laboratoire SeSyLIA — Université Sorbonne Nouvelle.</span></p>
+                </li>
+                <li><span class="cv-date">2025/06</span>
+                    <p>«&nbsp;Analyse du nom <em>horror</em> comme <em>shell noun</em> dans le discours présidentiel
+                        républicain du XXI<sup>e</sup> siècle&nbsp;».
+                        <span class="cv-venue">64<sup>e</sup> Congrès de la SAES, atelier ALAES — Université de Toulouse.</span></p>
+                </li>
+                <li><span class="cv-date">2024/11</span>
+                    <p>«&nbsp;De Bush à Trump&nbsp;: vers une déstructuration et une radicalisation du discours
+                        présidentiel américain. Apports de la linguistique de corpus à l'analyse critique de discours
+                        politiques&nbsp;».
+                        <span class="cv-venue">Séminaire du CIRLEP, Langues et Corpus — Université de Reims Champagne-Ardenne.</span></p>
+                </li>
+                <li><span class="cv-date">2024/10</span>
+                    <p>«&nbsp;Recherche en linguistique assistée par ordinateur&nbsp;: des programmes d'analyses de
+                        corpus aux logiciels de prise de note et d'assistance bibliographique&nbsp;».
+                        <span class="cv-venue">Séminaire de Master Recherche en linguistique anglaise — Sorbonne Université.</span></p>
+                </li>
+                <li><span class="cv-date">2024/06</span>
+                    <p>«&nbsp;L'incarnation de l'horreur dans les discours présidentiels de G.&nbsp;W.&nbsp;Bush&nbsp;».
+                        <span class="cv-venue">Journée d'étude <em>Les émotions négatives dans la langue</em>, CELISO — Sorbonne Université.</span></p>
+                </li>
+                <li><span class="cv-date">2024/06</span>
+                    <p>«&nbsp;Frontières et immigration dans les discours présidentiels républicains du XXI<sup>e</sup>
+                        siècle&nbsp;».
+                        <span class="cv-venue">63<sup>e</sup> Congrès de la SAES, atelier SSADA — Université de Lorraine.</span></p>
+                </li>
+                <li><span class="cv-date">2024/04</span>
+                    <p>“Making a boogeyman: linguistic creation of antagonists in 21st century Republican presidential
+                        discourse.”
+                        <span class="cv-venue">10th French-American Graduate Symposium (SUNY Albany &amp; Sorbonne Université) — Albany, NY.</span></p>
+                </li>
+                <li><span class="cv-date">2024/02</span>
+                    <p>«&nbsp;Les effrayants ennemis de Donald Trump&nbsp;».
+                        <span class="cv-venue">Journée d'étude des jeunes chercheur·euses, CELISO — Sorbonne Université.</span></p>
+                </li>
+                <li><span class="cv-date">2023/06</span>
+                    <p>«&nbsp;Le langage de la peur en politique&nbsp;: une analyse linguistique et rhétorique de la
+                        création et du fonctionnement de la peur dans le discours politique américain au
+                        XXI<sup>e</sup> siècle&nbsp;».
+                        <span class="cv-venue">62<sup>e</sup> Congrès de la SAES, atelier ALAES — Université Rennes 2.</span></p>
+                </li>
+                <li><span class="cv-date">2023/06</span>
+                    <p>«&nbsp;Discours de la peur en politique aux États-Unis au XXI<sup>e</sup> siècle&nbsp;».
+                        <span class="cv-venue">62<sup>e</sup> Congrès de la SAES, atelier SSADA — Université Rennes 2.</span></p>
+                </li>
+                <li><span class="cv-date">2023/04</span>
+                    <p>“Donald Trump and the rhetoric of fear.”
+                        <span class="cv-venue">9th French-American Graduate Symposium (SUNY Albany &amp; Sorbonne Université) — Sorbonne Université.</span></p>
+                </li>
+                <li><span class="cv-date">2023/02</span>
+                    <p>«&nbsp;Le langage de la peur en politique&nbsp;: le cas de Donald Trump&nbsp;».
+                        <span class="cv-venue">Journée d'étude des jeunes chercheur·euses, CELISO — Sorbonne Université.</span></p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ================= 4. ANIMATION DE LA RECHERCHE ================= -->
+        <!-- Trois rubriques, chacune avec sa couleur (css/pages/resume.css, .cv-cat--*) :
+             orga = organisation scientifique, edit = responsabilités éditoriales,
+             encadrement = encadrement de mémoires.
+             Pour ajouter une activité : dupliquer un <article class="cv-entry"> dans la bonne rubrique. -->
+        <section id="animation" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">groups</span>
+                <h2 class="font-headline text-3xl italic text-primary">Animation de la recherche</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+
+            <!-- ---- Organisation scientifique ---- -->
+            <div class="cv-cat cv-cat--orga">
+                <h3 class="cv-cat-title">
+                    <span class="cv-cat-icon material-symbols-outlined" aria-hidden="true">event</span>
+                    Organisation de colloques et journées d'étude
+                </h3>
+                <div class="cv-timeline">
+                    <article class="cv-entry">
+                        <p class="cv-date">14/03/25</p>
+                        <div class="cv-body">
+                            <h3>Emotions et Politiques aux États-Unis: perspectives historiques, sociologiques et linguistiques</h3>
+                            <p class="cv-place">CELISO (Sorbonne Université) et HDEA (Sorbonne Université)</p>
+                            <p class="cv-desc">Organisation :  Aurélien Amet, Louise Chabanel, Anaïs Lefèvre, Clara Vinh. <br>12 intervenants, Keynote : Luc Benoit à la Guillaume<br> CFP disponible <a href="https://www.institutdesameriques.fr/agenda/emotions-et-politique-aux-etats-unis-xxe-xxie-perspectives-historiques-sociologiques-et" style="font-style: italic;">ici</a>.</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Journée d'étude</span>
+                        </div>
+                    </article>
+
+                    <article class="cv-entry">
+                        <p class="cv-date">16/10/24</p>
+                        <div class="cv-body">
+                            <h3> Les émotions négatives dans la langue : entre exprimer une émotion 
+négative et émouvoir</h3>
+                            <p class="cv-place">CELISO (Sorbonne Université)</p>
+                            <p class="cv-desc">Organisation :  Aurélien Amet, <a href="https://juliettecahard.linguist.fr">Juliette Cahard</a>, Hannah Victoria Jonhson, Valentin Rousselet. <br>10 intervenants, Keynotes : Julie Neveux et Charles Bonnot<br>CFP disponible <a href="https://celiso.paris-sorbonne.fr/wp-content/uploads/2023/09/2024-AAC_JE_EMOTIONS_NEGATIVES_2024-06-07.pdf" style="font-style: italic;">ici</a>.</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Journée d'étude</span>
+                        </div>
+                    </article>
+
+                    <article class="cv-entry">
+                        <p class="cv-date"> 09 et 10/02/24</p>
+                        <div class="cv-body">
+                            <h3>Journée d'Etude des jeunes chercheur.euses du CELISO</h3>
+                            <p class="cv-place">CELISO (Sorbonne Université)</p>
+                            <p class="cv-desc">Journée d'étude destinée aux jeunes chercheur.euses en sciences du langage.</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Journée d'étude</span>
+                        </div>
+                    </article>
+
+                    <article class="cv-entry">
+                        <p class="cv-date"> 07/02/23</p>
+                        <div class="cv-body">
+                            <h3>Journée d'Etude des jeunes chercheur.euses du CELISO</h3>
+                            <p class="cv-place">CELISO (Sorbonne Université)</p>
+                            <p class="cv-desc">Journée d'étude destinée aux jeunes chercheur.euses en sciences du langage.</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Journée d'étude</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- ---- Responsabilités éditoriales ---- -->
+            <div class="cv-cat cv-cat--edit">
+                <h3 class="cv-cat-title">
+                    <span class="cv-cat-icon material-symbols-outlined" aria-hidden="true">edit_note</span>
+                    Responsabilités éditoriales
+                </h3>
+                <div class="cv-timeline">
+                    <article class="cv-entry">
+                        <p class="cv-date">2026</p>
+                        <div class="cv-body">
+                            <h3>Relecture d'articles</h3>
+                            <p class="cv-place">Ouvrage : Trump et Frontières</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat cv-badge--outline">Relecture</span>
+                        </div>
+                    </article>
+                    
+                    <article class="cv-entry">
+                        <p class="cv-date">2024</p>
+                        <div class="cv-body">
+                            <h3>ELIS - Volume 10</h3>
+                            <p class="cv-place">Echanges Linguistiques en Sorbonne</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Rédacteur en Chef</span>
+                        </div>
+                    </article>
+
+                    <article class="cv-entry">
+                        <p class="cv-date">2023</p>
+                        <div class="cv-body">
+                            <h3>ELIS - Volume 9</h3>
+                            <p class="cv-place">Echanges Linguistiques en Sorbonne</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">Directeur de Publication</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- ---- Encadrement ---- -->
+            <div class="cv-cat cv-cat--encadrement">
+                <h3 class="cv-cat-title">
+                    <span class="cv-cat-icon material-symbols-outlined" aria-hidden="true">supervisor_account</span>
+                    Encadrement de mémoires de master
+                </h3>
+                <div class="cv-timeline">
+                    <article class="cv-entry">
+                        <p class="cv-date">2025-2026</p>
+                        <div class="cv-body">
+                            <h3>Valentin Suire — Le sobriquet chez Donald 
+Trump : une étude morphosyntaxique, sémantique et pragmatique.</h3>
+                            <p class="cv-place">Sorbonne Université - UFR Etudes Anglophones - Co-dirigé par Caroline Marty</p>
+                        </div>
+                        <div class="cv-badges">
+                            <span class="cv-badge cv-badge--cat">M2</span>
+                            <span class="cv-badge cv-badge--cat cv-badge--outline">Co-encadrement</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. DIFFUSION DE LA RECHERCHE ================= -->
+        <section id="diffusion" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">campaign</span>
+                <h2 class="font-headline text-3xl italic text-primary">Diffusion de la recherche</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+
+            <h3 class="cv-subhead">Interventions dans les médias</h3>
+            <ul class="cv-media-grid" id="media-list">
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">mic</span>
+                        <span class="cv-media-kind">Radio</span>
+                    </div>
+                    <p class="cv-media-outlet">Radio Campus Paris</p>
+                    <h4>Émission <em>Les Grandes Ondes</em></h4>
+                    <p class="cv-media-date">8 juin 2026</p>
+                    <a class="cv-media-link" target="_blank" rel="noopener"
+                        href="https://www.radiocampusparis.org/emission/Z0E-les-grandes-ondes/0LMv-planete-cach-lemission-des-eleves-du-lycee-polyvalent-marcel-cachin">
+                        Écouter <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                </li>
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">tv</span>
+                        <span class="cv-media-kind">Télévision</span>
+                    </div>
+                    <p class="cv-media-outlet">Public Sénat</p>
+                    <h4>Émission <em>Sens Public</em></h4>
+                    <p class="cv-media-date">18 septembre 2025</p>
+                    <a class="cv-media-link" target="_blank" rel="noopener"
+                        href="https://www.publicsenat.fr/emission/sens-public/lintegrale-du-18-septembre-2025-e12">
+                        Regarder <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                </li>
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">auto_stories</span>
+                        <span class="cv-media-kind">Presse jeunesse</span>
+                    </div>
+                    <p class="cv-media-outlet">Science &amp; Vie Junior</p>
+                    <h4>«&nbsp;Le langage&nbsp;: ton super pouvoir&nbsp;»</h4>
+                    <p class="cv-media-date">Septembre 2025</p>
+                </li>
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">newspaper</span>
+                        <span class="cv-media-kind">Presse écrite</span>
+                    </div>
+                    <p class="cv-media-outlet">Libération</p>
+                    <h4>«&nbsp;Dette publique&nbsp;: Bayrou et Macron, ou la stratégie risquée de la politique
+                        frisson&nbsp;»</h4>
+                    <p class="cv-media-date">8 août 2025</p>
+                    <a class="cv-media-link" target="_blank" rel="noopener"
+                        href="https://www.liberation.fr/politique/dette-publique-bayrou-et-macron-ou-la-strategie-risquee-de-la-politique-frisson-20250808_FBUMNER4RZHJLBCQC6KNNCJ7GI/">
+                        Lire <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                </li>
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">videocam</span>
+                        <span class="cv-media-kind">Vidéo</span>
+                    </div>
+                    <p class="cv-media-outlet">Le Monde</p>
+                    <h4>«&nbsp;Donald Trump et la rhétorique&nbsp;: les secrets de sa méthode pour convaincre les
+                        électeurs&nbsp;»</h4>
+                    <p class="cv-media-date">11 octobre 2024</p>
+                    <a class="cv-media-link" target="_blank" rel="noopener"
+                        href="https://www.youtube.com/watch?v=ep30-Q2SyOE">
+                        Regarder <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                </li>
+            </ul>
+
+            <h3 class="cv-subhead">Interventions auprès du grand public</h3>
+            <ul class="cv-media-grid" id="media-list">
+                <li class="cv-media">
+                    <div class="cv-media-head">
+                        <span class="cv-media-icon material-symbols-outlined" aria-hidden="true">school</span>
+                        <span class="cv-media-kind">Scolaire</span>
+                    </div>
+                    <p class="cv-media-outlet">Lycée - Classe de Seconde</p>
+                    <h4>Lycée Marcel Cachin, Saint-Ouen</h4>
+                    <p class="cv-media-date">11 mai 2026</p>
+                </li>
+            </ul>
+
+            <h3 class="cv-subhead">Ressources en ligne</h3>
+            <ul class="cv-resources">
+                <li><a href="app-summary.html"><span class="material-symbols-outlined" aria-hidden="true">account_tree</span>Sommaire commenté de la thèse</a></li>
+                <li><a href="app-glossary.html"><span class="material-symbols-outlined" aria-hidden="true">dictionary</span>Glossaire des notions</a></li>
+                <li><a href="app-bibliography.html"><span class="material-symbols-outlined" aria-hidden="true">library_books</span>Bibliographie annotée</a></li>
+                <li><a href="thesis-appendix.html"><span class="material-symbols-outlined" aria-hidden="true">dataset</span>Annexes&nbsp;: corpus, données, scripts Python</a></li>
+            </ul>
+        </section>
+
+        <!-- ================= 6. RESPONSABILITÉS ADMINISTRATIVES ================= -->
+        <section id="responsabilites" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">account_balance</span>
+                <h2 class="font-headline text-3xl italic text-primary">Responsabilités administratives et collectives</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+
+            <div class="cv-timeline">
+                <article class="cv-entry">
+                    <p class="cv-date">2023 - 2025</p>
+                    <div class="cv-body">
+                        <h3>Administration et Animation du Club Corpus</h3>
+                        <p class="cv-place">CELISO (UR 7332), Sorbonne Université</p>
+                        <p class="cv-desc">Responsable et principal animateur du Club Corpus du CELISO : un espace de formation et d’échanges méthodologiques autour de la création et du 
+traitement des corpus en linguistique, des approches quantitative, de l’informatisation et de 
+l’automatisation de la recherche. 6 ateliers organisés et animés&nbsp;: 
+<ul>
+    <li>La création de corpus et leurs analyses avec AntConc (2023, 2024) </li>
+<li>Découvrir Sketchengine, le CQL et le traitement avec Excel (2024) </li>
+<li>Utiliser le Corpus of Contemporary American English (COCA) (2023, 2024)</li> 
+<li>Informatisation de la recherche : Obsidian, Zotero et Notebook LM (2025)</li>
+</ul></p>
+                    </div>
+                </article>
+                
+                <article class="cv-entry">
+                    <p class="cv-date">2023 - </p>
+                    <div class="cv-body">
+                        <h3>Représentant des Doctorants</h3>
+                        <p class="cv-place">Conseil de l'Ecole Doctorale 433, Sorbonne Université</p>
+                        <p class="cv-desc">Representant des doctorants élu au conseil de l'Ecole Doctorale 433 Concepts et Langages à Sorbonne Université</p>
+                    </div>
+                </article>
+                
+            </div>
+        </section>
+
+        <!-- ================= 7. COMPÉTENCES ================= -->
+        <section id="competences" class="cv-section">
+            <div class="cv-section-title">
+                <span class="cv-section-icon material-symbols-outlined" aria-hidden="true">construction</span>
+                <h2 class="font-headline text-3xl italic text-primary">Compétences</h2>
+                <span class="h-px bg-outline-variant flex-grow"></span>
+            </div>
+
+            <dl class="cv-skills">
+                <div>
+                    <dt>Langues</dt>
+                    <dd>
+                        <ul class="cv-chips">
+                            <li>Français <small>Natif</small></li>
+                            <li>Anglais <small>C2</small></li>
+                            <li>Espagnol <small>A1/A2</small></li>
+                            <li>Grec Moderne <small>Débutant</small></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Linguistique de corpus</dt>
+                    <dd>
+                        <ul class="cv-chips">
+                            <li>Sketch Engine</li>
+                            <li>Approche Statistique</li>
+                            <li>AntConc</li>
+                            <li>LIWC-22</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Programmation</dt>
+                    <dd>
+                        <ul class="cv-chips">
+                            <li>Python</li>
+                            <li>HTML / CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Outils pédagogiques et de recherche</dt>
+                    <dd>
+                        <ul class="cv-chips">
+                            <li>Moodle</li>
+                            <li>Google Workspace</li>
+                            <li>Microsoft Office</li>
+                            <li>Zotero</li>
+                            <li>Obsidian</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/pages/resume.js"></script>
+
+</body>
+
+</html>
